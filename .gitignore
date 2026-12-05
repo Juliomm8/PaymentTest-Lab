@@ -1,0 +1,40 @@
+# Maven/Java
+/target/
+*.class
+*.jar
+*.war
+*.log
+
+# IDE
+.idea/
+*.iml
+.project
+.classpath
+.settings/
+.vscode/*
+!.vscode/extensions.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Variables locales y credenciales
+.env
+.env.*
+!.env.example
+**/application-local.yml
+**/application-local.yaml
+**/application-*.local.yml
+**/application-*.local.yaml
+**/credentials.*
+**/secrets.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Instrumentacion local de herramientas de modernizacion
+/.github/modernize/java-upgrade/
+
+# Pact generado en fase 4 (captura/exportar evidencia conscientemente)
+/pacts/
