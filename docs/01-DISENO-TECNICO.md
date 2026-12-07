@@ -1,6 +1,6 @@
 # Diseño técnico — PaymentTest Lab
 
-**Fase:** 1 de 6. **Estado:** decisiones y estructura preparadas; implementación funcional pendiente.
+**Fase:** 2 de 6. **Estado:** Ejercicio A implementado y verificado; B y C pendientes.
 
 ## 1. Alcance y arquitectura
 
@@ -31,7 +31,7 @@ No existe todavía controller REST propio, backend desplegado ni frontend.
 
 ## 2. Ejercicio A — CommissionService
 
-### Reglas propuestas (la consigna no fija tasas ni tramos)
+### Reglas implementadas
 
 Se acuerda una tabla **didáctica** de ejemplo, no una regla bancaria real:
 
@@ -43,13 +43,13 @@ Se acuerda una tabla **didáctica** de ejemplo, no una regla bancaria real:
 
 La tasa **se aplica al monto total**, no de forma marginal por segmentos. La comisión es `amount × rate` y se redondea a **2 decimales con `RoundingMode.HALF_UP`**. Acepta cero (comisión cero); rechaza negativos y `null` con excepción de argumento inválido. Para importes monetarios se usa `BigDecimal` (no `double`).
 
-**Diseño de clases previsto:**
+**Responsabilidades implementadas:**
 
-- `CommissionRateProvider`: interfaz que resuelve la tasa correspondiente al monto.
-- `TieredCommissionRateProvider`: implementación concreta con los tres tramos.
-- `CommissionService`: valida la entrada, obtiene la tasa, calcula y redondea a dos decimales.
+- `CommissionRateProvider.rateFor(BigDecimal amount)`: contrato de consulta para un monto previamente validado, no nulo y no negativo. `CommissionService` valida antes de invocarlo.
+- `TieredCommissionRateProvider`: compara con `BigDecimal.compareTo()` y devuelve la tasa de uno de los tres tramos.
+- `CommissionService.calculateCommission(BigDecimal amount)`: rechaza `null` y negativos con `IllegalArgumentException`, acepta cero, consulta una vez al proveedor, aplica la tasa al monto completo y redondea con `setScale(2, RoundingMode.HALF_UP)`.
 
-La política real se usará en pruebas de límites; Mockito simulará `CommissionRateProvider` para comprobar el servicio aislado y sus interacciones. **Nunca sustituiremos el cálculo bajo prueba por un mock.**
+Los importes, límites y tasas se representan con `BigDecimal`; no se usa aritmética `double`/`float`. `TieredCommissionRateProviderTest` comprueba las tasas en ocho puntos de los tramos. `CommissionServiceTest` prueba el cálculo real, redondeo, validación y las interacciones con Mockito; el mock sustituye solo al proveedor. **Nunca se sustituye el cálculo bajo prueba por un mock.**
 
 ## 3. Ejercicio B — TransactionRepository
 
@@ -115,7 +115,7 @@ No se construyen frontend, login, microservicios, pagos reales, despliegue cloud
 
 ## 7. Riesgos / comprobaciones
 
-1. La fase 1 se validó con JDK 17.0.20.1 y Maven 3.10.0: `mvn clean test` aprobó la prueba de contexto (1 prueba). La primera ejecución en otro equipo puede requerir descargar dependencias. Los ejercicios A/B/C siguen pendientes.
+1. La fase 1 se validó con JDK 17.0.20.1 y Maven 3.10.0. El Ejercicio A se verificó después con `mvn clean test` (17 pruebas aprobadas) y PIT (11/11 mutantes eliminados). La primera ejecución en otro equipo puede requerir descargar dependencias. Los ejercicios B/C siguen pendientes.
 2. Los tests de PostgreSQL necesitan acceso operativo al motor Docker.
 3. Si surgen conflictos de librerías Pact/WireMock al ejecutar la fase C, se resolverán con resultados reales, no con versiones arbitrarias.
-4. Capturar evidencias mientras las pruebas funcionan; después es fácil olvidar los límites probados.
+4. El Ejercicio A cuenta con capturas y un informe PIT incluido en `evidencias/ejercicio-a/`; `02-pruebas-mockito.png` muestra `@Mock`, la inyección del proveedor simulado en el `CommissionService` real y ocho pruebas aprobadas. La captura no muestra verificaciones con `verify`. B y C aún requieren sus propias pruebas y evidencias.

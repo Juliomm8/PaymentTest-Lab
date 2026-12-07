@@ -1,33 +1,30 @@
-# Evidencias y entrega — plan de recopilacion
+# Evidencias y entrega
 
-## Entregable esperado
+## Ejercicio A: evidencias disponibles
 
-Un archivo ZIP con **código fuente completo**, `pom.xml`, README con instrucciones reproducibles, capturas y reporte o resumen de PIT, contrato Pact generado y explicaciones requeridas. GitHub puede ser un respaldo, **no una exigencia** explícita de la rúbrica. No se pide Word ni frontend.
+El paquete actual está en [`evidencias/ejercicio-a/`](../evidencias/ejercicio-a/README.md). Se inspeccionaron visualmente las siete capturas; se mantienen sin modificar.
 
-## Evidencias previstas (NO generadas todavia)
-
-| Archivo sugerido | Qué demuestra | Fase |
+| Archivo | Contenido observado | Alcance y límites |
 |---|---|---|
-| `01-entorno-java-maven.png` | JDK 17 / Maven correctos | 1 |
-| `02-arranque-contexto.png` | Prueba `PaymentTestLabApplicationTest` | 1 |
-| `03-unitarias-a.png` | Bordes, redondeo y negativos en verde | 2 |
-| `04-pit-inicial.png` | Mutaciones al correr PIT | 2 |
-| `05-pit-mejorado.png` | Nuevas pruebas contra mutantes vivos | 2 |
-| `06-integracion-h2.png` | Consultas H2 en verde | 3 |
-| `07-integracion-postgres.png` | Mismas consultas en contenedor PostgreSQL | 3 |
-| `08-pact-contratos.png` | Pact consumidor éxito y error | 4 |
-| `09-wiremock.png` | API simulada con ambos resultados | 4 |
-| `10-ejecucion-final.png` | Comando global y resultados finales | 5 |
+| [`01-pruebas-junit.png`](../evidencias/ejercicio-a/01-pruebas-junit.png) | Terminal con `mvn clean test`, 17 pruebas, 0 fallos/errores/omisiones y `BUILD SUCCESS`. | Demuestra el resumen de la suite, no el detalle de cada caso. |
+| [`02-pruebas-mockito.png`](../evidencias/ejercicio-a/02-pruebas-mockito.png) | Editor con `CommissionServiceTest`, `@Mock CommissionRateProvider` y la inyección del mock en `new CommissionService(rateProvider)`; la terminal muestra 8 pruebas aprobadas. | Demuestra el mock, la inyección y el resultado. No se ven llamadas a `verify`. |
+| [`03-pit-resumen.png`](../evidencias/ejercicio-a/03-pit-resumen.png) | Índice PIT: 2 clases, 20/20 líneas y 11/11 mutaciones cubiertas. | También muestra un aviso informativo sobre el plugin Spring de Arcmutate, sin fallo del informe. |
+| [`04-pit-detalle-clases.png`](../evidencias/ejercicio-a/04-pit-detalle-clases.png) | Resumen del paquete con métricas por clase: `CommissionService` 4/4 mutantes y `TieredCommissionRateProvider` 7/7. | Complementa el índice con el desglose por clase. |
+| [`05-pruebas-limites.png`](../evidencias/ejercicio-a/05-pruebas-limites.png) | Editor con los ocho montos parametrizados (`0.00`, `0.01`, `99.99`, `100.00`, `100.01`, `499.99`, `500.00`, `500.01`) y sus tasas; la terminal muestra 8 pruebas aprobadas. | Los valores y el resultado son legibles en la captura. |
+| [`06-pit-mutantes-commission-service.png`](../evidencias/ejercicio-a/06-pit-mutantes-commission-service.png) | Detalle PIT de `CommissionService.java`: los 4 mutantes aparecen como `KILLED`. | Evidencia mutation testing, no una ejecución normal aislada de Mockito. |
+| [`07-pit-mutantes-rate-provider.png`](../evidencias/ejercicio-a/07-pit-mutantes-rate-provider.png) | Detalle PIT de `TieredCommissionRateProvider.java`: los 7 mutantes aparecen como `KILLED`. | Evidencia mutation testing y de la tabla de tasas. |
 
-Guardar solo capturas verdaderas, de la versión realmente entregada. **El ZIP de fase 1 no incluye estas capturas porque todavía no se ejecutaron las pruebas correspondientes.**
+## Informe PIT copiado
 
-## Checklist de máxima puntuacion
+Se conserva el informe completo en [`evidencias/ejercicio-a/informe-pit/`](../evidencias/ejercicio-a/informe-pit/index.html). El [`índice HTML`](../evidencias/ejercicio-a/informe-pit/index.html) presenta el resumen y enlaza los detalles de paquete y clase. El [`XML de mutaciones`](../evidencias/ejercicio-a/informe-pit/mutations.xml) permite revisar estado, clase, método y prueba que eliminó cada mutante. El informe registra 11 mutantes eliminados, 0 supervivientes, 0 sin cobertura, 100 % de cobertura de mutaciones y 20/20 líneas.
 
-- [ ] Ejercicio A (3,5): cada límite (antes, justo, después), montos negativos, redondeo, nombres descriptivos, AAA, informe PIT analizado y mutantes abordados.
-- [ ] Ejercicio B (3): intervalo antes/en/entre/después y mismos casos H2/PostgreSQL, comparación de motores.
-- [ ] Ejercicio C (2,5): Pact éxito y error, WireMock dos respuestas con pruebas reales, verificación del consumidor y explicación para proveedor.
-- [ ] Entrega (1): un comando reproducible, capturas en verde, reporte PIT, declaración de IA específica.
+## Evidencias pendientes
 
-## Declaración de IA — plantilla a actualizar al final
+- Los ejercicios B y C siguen pendientes: faltan las pruebas H2/PostgreSQL, Pact y WireMock, y sus evidencias.
+- Falta la ejecución integral final cuando B y C estén completos; no se afirma que `mvn clean verify pitest:mutationCoverage` haya pasado.
 
-Herramienta: ChatGPT. Usos: análisis de rúbrica, planificación, ayuda en diseño y borrador inicial del código y pruebas. Verificación y modificaciones propias: **registrar los cambios reales realizados durante las fases 2 a 6**. No afirmar ejecución, revisión manual o modificaciones que no hayan ocurrido.
+## Entregable y declaración de IA
+
+El entregable final requiere código fuente, instrucciones reproducibles, evidencias reales, reportes y los artefactos que pida la rúbrica. No se requieren Word ni frontend.
+
+Se utilizó ChatGPT para analizar la rúbrica, planificar y apoyar el diseño, la implementación, las pruebas y la documentación del Ejercicio A. Los resultados citados corresponden a ejecuciones y reportes observados; B y C y sus resultados permanecen pendientes.
