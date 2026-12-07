@@ -19,7 +19,7 @@
 
     <properties>
         <java.version>17</java.version>
-        <pact.version>4.6.20</pact.version>
+        <pact.version>4.7.7</pact.version>
         <wiremock.version>3.13.2</wiremock.version>
         <pitest.version>1.25.5</pitest.version>
         <pitest.junit5.version>1.2.3</pitest.junit5.version>
