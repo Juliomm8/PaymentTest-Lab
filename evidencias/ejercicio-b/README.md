@@ -34,7 +34,7 @@ La propiedad `-Dit.test` se pasa entre comillas en PowerShell para que Maven rec
 
 ## Capturas disponibles
 
-- [`08-pruebas-h2.png`](08-pruebas-h2.png): muestra la ejecución de `TransactionRepositoryH2Test`, el SQL generado por Hibernate y ocho pruebas aprobadas. La captura no identifica explícitamente el nombre ni la versión del motor.
+- [`08-pruebas-h2.png`](08-pruebas-h2.png): muestra la ejecución de `TransactionRepositoryH2Test`, el SQL generado por Hibernate y ocho pruebas aprobadas. La línea de comando visible en la parte superior menciona TransactionRepositoryPostgresIT y verify; esa discrepancia hace que la captura sea ambigua y no demuestre por sí sola qué motor generó el resultado. Los XML Surefire y Failsafe son la fuente para distinguir los resultados por motor.
 - [`09-pruebas-postgresql.png`](09-pruebas-postgresql.png): muestra la ejecución de `TransactionRepositoryPostgresIT`, ocho pruebas aprobadas y `BUILD SUCCESS` de Failsafe. No muestra el inicio del contenedor ni la versión exacta del servidor.
 - [`10-configuracion-testcontainers.png`](10-configuracion-testcontainers.png): muestra `@DataJpaTest`, `@Testcontainers`, `@Container`, `PostgreSQLContainer`, la imagen configurada `postgres:16-alpine` y `@DynamicPropertySource` con las propiedades JDBC del contenedor.
 
@@ -42,7 +42,7 @@ Las capturas de ejecución demuestran sus resultados visibles; la de configuraci
 
 ## Resultados observados
 
-- H2: el XML de Surefire para `TransactionRepositoryH2Test` registra 8 pruebas, 0 fallos, 0 errores y 0 omitidas.
+- H2: el XML de Surefire para <code>TransactionRepositoryH2Test</code> registra 8 pruebas, 0 fallos, 0 errores y 0 omitidas. La captura 08 no se usa como evidencia concluyente del motor debido a la discrepancia del comando visible.
 - Docker: `docker info` terminó correctamente; Docker Desktop Server 29.6.1 estaba disponible.
 - PostgreSQL: el XML de Failsafe para `TransactionRepositoryPostgresIT` registra 8 pruebas, 0 fallos, 0 errores y 0 omitidas. La etiqueta configurada es `postgres:16-alpine`; el XML no registra el parche exacto del servidor utilizado.
 - Validación completa: los cinco XML de Surefire/Failsafe registran 33 pruebas, 0 fallos, 0 errores y 0 omitidas: 16 del Ejercicio A, 8 de H2, 1 de contexto Spring y 8 de PostgreSQL.

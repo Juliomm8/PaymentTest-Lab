@@ -22,7 +22,7 @@ Se conserva el informe completo en [`evidencias/ejercicio-a/informe-pit/`](../ev
 
 En la validación de la fase A+B, la misma batería de ocho casos pasó con H2 y PostgreSQL mediante Testcontainers. Los XML de esa ejecución registraron 8/8 pruebas aprobadas por motor y `mvn clean verify` con 33 aprobadas: 25 Surefire (16 de A, 8 de H2 y 1 de contexto Spring) y 8 Failsafe, sin fallos, errores ni omisiones. La imagen configurada fue `postgres:16-alpine`; los XML no identificaban el parche exacto del servidor. El [README de evidencias B](../evidencias/ejercicio-b/README.md) conserva esos resultados y las capturas de la fase.
 
-El paquete B incluye tres capturas auténticas: [`08-pruebas-h2.png`](../evidencias/ejercicio-b/08-pruebas-h2.png) muestra la ejecución H2, SQL y ocho pruebas aprobadas, pero no el nombre o versión del motor; [`09-pruebas-postgresql.png`](../evidencias/ejercicio-b/09-pruebas-postgresql.png) muestra la clase PostgreSQL, ocho aprobadas y BUILD SUCCESS de Failsafe, pero no el arranque del contenedor ni la versión exacta; [`10-configuracion-testcontainers.png`](../evidencias/ejercicio-b/10-configuracion-testcontainers.png) muestra las anotaciones, la etiqueta `postgres:16-alpine` y las propiedades dinámicas.
+El paquete B incluye tres capturas auténticas: [`08-pruebas-h2.png`](../evidencias/ejercicio-b/08-pruebas-h2.png) muestra SQL y un resumen que identifica H2, pero la línea de comando visible menciona TransactionRepositoryPostgresIT y verify; por tanto, la captura es ambigua y no acredita por sí sola qué motor generó esa salida; [`09-pruebas-postgresql.png`](../evidencias/ejercicio-b/09-pruebas-postgresql.png) muestra la clase PostgreSQL, ocho aprobadas y BUILD SUCCESS de Failsafe, pero no el arranque del contenedor ni la versión exacta; [`10-configuracion-testcontainers.png`](../evidencias/ejercicio-b/10-configuracion-testcontainers.png) muestra las anotaciones, la etiqueta `postgres:16-alpine` y las propiedades dinámicas.
 
 ## Ejercicio C: capturas, contrato y resultados
 
@@ -40,9 +40,12 @@ Los XML actuales registran 28 pruebas Surefire y 8 Failsafe: 36 en total, con 0 
 
 Una ejecución anterior documentada de `mvn clean verify pitest:mutationCoverage` está registrada como aprobada para A+B+C; PIT eliminó 11/11 mutantes de las clases del Ejercicio A.
 
+## Sitio de presentación en GitHub Pages
+
+El portfolio estático de evaluación se mantiene en <code>site/</code> y agrupa los resultados, ejercicios, 15 capturas, informe PIT, contrato Pact, documentación y registro de incidencias. El workflow independiente <code>.github/workflows/pages.yml</code> empaqueta esos archivos y despliega <code>feature/github-pages-showcase</code> para revisión y <code>main</code> después de su integración. URL prevista: [https://juliomm8.github.io/PaymentTest-Lab/](https://juliomm8.github.io/PaymentTest-Lab/). El sitio no introduce interfaz ni dependencias en la aplicación Spring.
 ## Entregable y declaración de IA
 
-El entregable final requiere código fuente, instrucciones reproducibles, evidencias reales, reportes y los artefactos que pida la rúbrica. No se requieren Word ni frontend.
+El entregable final reúne código fuente, instrucciones reproducibles, evidencias reales, reportes y los artefactos que pida la rúbrica. La aplicación Spring no incorpora frontend; el sitio estático de presentación se mantiene aparte en <code>site/</code> y se publica con el workflow de GitHub Pages.
 
 Se utilizaron ChatGPT y Codex en VS Code. ChatGPT apoyó el análisis de la consigna y la rúbrica, la planificación, la revisión técnica, el diagnóstico y la documentación. Codex apoyó la inspección y modificación del repositorio, la implementación, la ejecución de pruebas y las operaciones Git.
 

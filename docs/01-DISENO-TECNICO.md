@@ -6,7 +6,7 @@
 
 El proyecto resuelve una práctica sobre **estrategias de pruebas**. Su objetivo no es operar pagos reales ni publicar una plataforma bancaria. Los tres contextos funcionales están relacionados temáticamente pero se mantienen independientes para poder examinar cada tipo de prueba por separado.
 
-**Estilo:** monolito modular de un único artefacto Maven, organizado por funciones (`commissions`, `transactions`, `payments`) y sin comunicación de red entre módulos. Es más pequeño y reproducible que tres microservicios, y evita agregar un frontend no solicitado.
+**Estilo:** monolito modular de un único artefacto Maven, organizado por funciones (<code>commissions</code>, <code>transactions</code>, <code>payments</code>) y sin comunicación de red entre módulos. La aplicación Spring no incorpora interfaz de usuario ni frontend; el sitio estático de <code>site/</code> es una presentación separada para GitHub Pages y no forma parte del runtime Java.
 
 | Paquete | Responsabilidad | Límite externo | Prueba exigida |
 |---|---|---|---|
@@ -27,7 +27,7 @@ El proyecto resuelve una práctica sobre **estrategias de pruebas**. Su objetivo
        PIT                Testcontainers          API simulada
 ```
 
-No existe todavía controller REST propio, backend desplegado ni frontend.
+La aplicación Spring no expone controller REST propio ni interfaz de usuario. El sitio <code>site/</code> presenta documentación y evidencias en GitHub Pages; no agrega funcionalidad a la aplicación.
 
 ## 2. Ejercicio A — CommissionService
 
@@ -119,14 +119,14 @@ Content-Type: application/json
 
 ## 6. Exclusiones (revisables solo si sobra tiempo)
 
-No se construyen frontend, login, microservicios, pagos reales, despliegue cloud ni panel administrativo. Podrá añadirse un frontend demostrativo **después** de aprobar todos los criterios de la rúbrica, sin cambiar las pruebas obligatorias.
+La aplicación Java no incluye login, microservicios, pagos reales, backend desplegado ni panel administrativo. Para presentar el trabajo se publica un sitio estático independiente en GitHub Pages; no se incorpora una interfaz al runtime Spring Boot ni se alteran las pruebas obligatorias.
 
 ## 7. Riesgos / comprobaciones
 
 1. La fase 1 se validó con JDK 17.0.20.1 y Maven 3.10.0. A aprobó 16 casos propios y PIT eliminó 11/11 mutantes; B pasó ocho escenarios en cada motor. C pasó su prueba Pact y las dos pruebas WireMock. La primera ejecución en otro equipo puede requerir descargar dependencias.
 2. Las pruebas de PostgreSQL necesitan Docker operativo; la ejecución documentada usó Docker Desktop 29.6.1.
 3. Pact y WireMock usan las dependencias y versiones ya declaradas en `pom.xml`; no se duplicaron ni actualizaron.
-4. El Ejercicio A tiene capturas y un informe PIT en `evidencias/ejercicio-a/`; B tiene tres capturas en `evidencias/ejercicio-b/`. Las evidencias B de PostgreSQL no acreditan el parche exacto del servidor. C incluye el contrato Pact generado y cinco capturas de sus pruebas y resultados; la captura 15 muestra la fase Failsafe final, mientras que los XML aportan el conteo global de Surefire y Failsafe. El contrato no se ha verificado contra un proveedor porque no existe uno en el proyecto.
+4. El Ejercicio A tiene capturas y un informe PIT en `evidencias/ejercicio-a/`; B tiene tres capturas en `evidencias/ejercicio-b/`. La captura 08 de B tiene una discrepancia visible: el comando indica PostgresIT/verify, pero el resumen identifica H2; no acredita por sí sola el motor. Las evidencias B de PostgreSQL tampoco acreditan el parche exacto del servidor. C incluye el contrato Pact generado y cinco capturas de sus pruebas y resultados; la captura 15 muestra la fase Failsafe final, mientras que los XML aportan el conteo global de Surefire y Failsafe. El contrato no se ha verificado contra un proveedor porque no existe uno en el proyecto.
 5. Las ejecuciones mostraron advertencias no bloqueantes de metadatos Maven/certificado, clases `org.json` duplicadas y aviso de integración opcional PIT/Arcmutate con Spring; los comandos de validación terminaron correctamente.
 
 
