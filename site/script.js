@@ -196,11 +196,12 @@
   }
 
   function updateScrollUI() {
-    const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+    const scrollY = window.scrollY;
+    const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0;
     const percent = Math.round(ratio * 100);
     readingProgressFill?.style.setProperty("transform", "scaleX(" + ratio + ")");
     readingProgress?.setAttribute("aria-valuenow", String(percent));
-    const shouldHideBackToTop = window.scrollY < 500;
+    const shouldHideBackToTop = scrollY < 500;
     if (backToTop && backToTop.hidden !== shouldHideBackToTop) backToTop.hidden = shouldHideBackToTop;
   }
   function scheduleScrollMetrics() {
