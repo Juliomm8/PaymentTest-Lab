@@ -1,0 +1,102 @@
+{
+  "consumer": {
+    "name": "PaymentTestLab"
+  },
+  "interactions": [
+    {
+      "description": "una solicitud de autorizaci\u00F3n aprobada",
+      "providerStates": [
+        {
+          "name": "la transacci\u00F3n TX-001 puede autorizarse"
+        }
+      ],
+      "request": {
+        "body": {
+          "amount": 120.00,
+          "currency": "USD",
+          "transactionId": "TX-001"
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "matchingRules": {
+          "body": {
+            "$.amount": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "decimal"
+                }
+              ]
+            }
+          }
+        },
+        "method": "POST",
+        "path": "/payments/authorize"
+      },
+      "response": {
+        "body": {
+          "authorizationId": "AUTH-001",
+          "status": "APPROVED"
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "status": 200
+      }
+    },
+    {
+      "description": "una solicitud de autorizaci\u00F3n rechazada",
+      "providerStates": [
+        {
+          "name": "la transacci\u00F3n TX-002 debe rechazarse"
+        }
+      ],
+      "request": {
+        "body": {
+          "amount": 120.00,
+          "currency": "USD",
+          "transactionId": "TX-002"
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "matchingRules": {
+          "body": {
+            "$.amount": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "decimal"
+                }
+              ]
+            }
+          }
+        },
+        "method": "POST",
+        "path": "/payments/authorize"
+      },
+      "response": {
+        "body": {
+          "code": "PAYMENT_DECLINED",
+          "message": "Pago rechazado"
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "status": 422
+      }
+    }
+  ],
+  "metadata": {
+    "pact-jvm": {
+      "version": "4.6.20"
+    },
+    "pactSpecification": {
+      "version": "3.0.0"
+    }
+  },
+  "provider": {
+    "name": "PaymentGatewayProvider"
+  }
+}
