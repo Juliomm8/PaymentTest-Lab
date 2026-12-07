@@ -71,7 +71,7 @@ mvn clean verify pitest:mutationCoverage
 | Cobertura de mutación | **100 %** |
 | Líneas cubiertas por PIT | **20 de 20 (100 %)** |
 
-Estos valores corresponden a la validación local comunicada para el commit `cffde2d`. Además, GitHub Actions repitió la validación sobre `main` en la [ejecución 2 del workflow](https://github.com/Juliomm8/PaymentTest-Lab/actions/runs/47753627542), asociada al commit `c0ff405`: 28 pruebas Surefire, 8 pruebas Failsafe en PostgreSQL, 11 de 11 mutantes eliminados, 20 de 20 líneas cubiertas por PIT y `BUILD SUCCESS`.
+La ejecución local documentada corresponde al commit `cffde2d` y se realizó con JDK 17.0.20.1, Maven 3.10.0 y Docker operativo. Después de integrar los Pull Requests #5 y #6, GitHub Actions completó con éxito la [ejecución 20 del CI](https://github.com/Juliomm8/PaymentTest-Lab/actions/runs/47929261109) sobre `main`, commit `34e5c31`: 28 pruebas Surefire, 8 pruebas Failsafe en PostgreSQL, 36 en total, 0 fallos, 0 errores, 0 omitidas, 11/11 mutantes PIT eliminados y 20/20 líneas cubiertas en las clases configuradas del Ejercicio A. El [workflow de GitHub Pages, ejecución 12](https://github.com/Juliomm8/PaymentTest-Lab/actions/runs/47929261125), también terminó correctamente para ese commit. La ejecución local y las ejecuciones remotas se presentan como validaciones separadas.
 
 ## Integración continua con GitHub Actions
 
