@@ -12,4 +12,9 @@ spring:
     hibernate:
       ddl-auto: create-drop
 
-# Sin controlador HTTP en la fase 1: un 404 en / es esperado.
+# URL local configurable para el proveedor simulado; no apunta a una pasarela real.
+payment:
+  gateway:
+    base-url: ${PAYMENT_GATEWAY_BASE_URL:http://localhost:8089}
+
+# Sin controlador HTTP propio: un 404 en / es esperado.

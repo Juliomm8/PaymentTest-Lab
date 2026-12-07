@@ -99,6 +99,9 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <configuration>
                     <useModulePath>false</useModulePath>
+                    <systemPropertyVariables>
+                        <pact.rootDir>${project.basedir}/evidencias/ejercicio-c/contratos</pact.rootDir>
+                    </systemPropertyVariables>
                 </configuration>
             </plugin>
             <plugin>
