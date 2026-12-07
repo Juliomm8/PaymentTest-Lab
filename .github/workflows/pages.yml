@@ -1,0 +1,58 @@
+name: GitHub Pages — portfolio de pruebas
+
+on:
+  push:
+    branches:
+      - main
+      - feature/github-pages-showcase
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Preparar sitio estático
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar metadatos de Pages
+        uses: actions/configure-pages@v6
+
+      - name: Preparar la carpeta publicable
+        run: |
+          mkdir -p dist
+          cp -a site/. dist/
+          cp -a docs dist/docs
+          cp -a evidencias dist/evidencias
+          cp README.md dist/README.md
+          cp pom.xml dist/pom.xml
+
+      - name: Subir el artefacto de GitHub Pages
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    name: Publicar en GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Desplegar el sitio
+        id: deployment
+        uses: actions/deploy-pages@v5.0.1
