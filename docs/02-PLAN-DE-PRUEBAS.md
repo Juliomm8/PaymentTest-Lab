@@ -1,6 +1,6 @@
 # Plan de pruebas y cobertura de la rúbrica
 
-**El Ejercicio A está implementado y verificado; B y C siguen pendientes.** Esta matriz registra los casos ejecutados para A y conserva lo planificado para las fases restantes.
+**Los ejercicios A y B están implementados y verificados; C sigue pendiente.** Esta matriz registra los casos y resultados observados y conserva lo planificado para C.
 
 ## A — Pruebas unitarias y mutation testing (3,5 puntos, implementado)
 
@@ -18,7 +18,7 @@ Las pruebas de `TieredCommissionRateProvider` verifican la tasa seleccionada par
 
 El informe HTML incluido está en `evidencias/ejercicio-a/informe-pit/index.html` y el XML en `evidencias/ejercicio-a/informe-pit/mutations.xml`. Las siete capturas existentes están enumeradas en `evidencias/ejercicio-a/README.md`: `02-pruebas-mockito.png` muestra `@Mock`, la inyección en el servicio real y ocho pruebas aprobadas, sin mostrar llamadas a `verify`; `05-pruebas-limites.png` permite leer los ocho montos parametrizados y el resultado de ocho pruebas aprobadas.
 
-## B — Integración con BD (3 puntos)
+## B — Integración con BD (3 puntos, implementado y verificado)
 
 **Intervalo inclusivo:** inicio `2026-12-01T10:00:00`, fin `2026-12-05T18:00:00`.
 
@@ -30,9 +30,17 @@ El informe HTML incluido está en `evidencias/ejercicio-a/informe-pit/index.html
 | T3 | 2026-12-05 18:00:00 | Sí, fin exacto |
 | T4 | 2026-12-05 18:00:01 | No, después |
 
-La **misma batería de casos y resultados esperados** se ejecutará con H2 y PostgreSQL. Usar `@DataJpaTest`, insertar datos en cada prueba y aislarlos para evitar contaminación. PostgreSQL se iniciará con Testcontainers.
+La **misma batería de ocho casos y resultados esperados** se ejecuta en ambos motores mediante los métodos heredados de `TransactionRepositoryTestSupport`. `TransactionRepositoryH2Test` usa `@DataJpaTest` y H2 en memoria; `TransactionRepositoryPostgresIT` usa `@DataJpaTest`, Testcontainers, `@Container`, `@DynamicPropertySource` y PostgreSQL 16 real. Cada prueba prepara los cinco registros en orden no cronológico y se aísla mediante la transacción de `@DataJpaTest`.
 
-**Evidencia:** capturas de ambas ejecuciones en verde y comparación explícita H2 vs PostgreSQL (motor, tipos, aislamiento y diferencias observadas sin inventarlas).
+**Resultados observados en los reportes XML:**
+
+| Ejecución | Casos | Resultado |
+|---|---:|---|
+| `TransactionRepositoryH2Test` con H2 | 8 | 8 aprobadas; 0 fallos, 0 errores, 0 omitidas |
+| `TransactionRepositoryPostgresIT` con PostgreSQL/Testcontainers | 8 | 8 aprobadas; 0 fallos, 0 errores, 0 omitidas |
+| `mvn clean verify` | 33 | 25 Surefire (16 de A, 8 de H2 y 1 de contexto Spring) + 8 Failsafe; 0 fallos, 0 errores, 0 omitidas |
+
+La imagen configurada para Testcontainers es `postgres:16-alpine`. Los XML confirman los resultados y conteos, pero no registran el parche exacto del servidor PostgreSQL. Las capturas disponibles y lo que cada una permite verificar están descritos en el [README de evidencias B](../evidencias/ejercicio-b/README.md): H2 muestra la ejecución y el SQL generado; PostgreSQL muestra la clase de integración y el resultado de Failsafe; la tercera captura muestra la configuración de Testcontainers.
 
 ## C — Pact y WireMock (2,5 puntos)
 

@@ -1,7 +1,7 @@
 # PaymentTest Lab — Estrategia de Pruebas (UDLA)
 
-> **Estado actual: fase 2 — Ejercicio A implementado y verificado.**
-> Los ejercicios B y C **aún no están implementados**.
+> **Estado actual: fase 3 — Ejercicios A y B implementados y verificados.**
+> El ejercicio C **aún no está implementado**.
 > La base mantiene los tres ejercicios separados para desarrollarlos y verificarlos por etapas.
 
 ## Objetivo
@@ -9,7 +9,7 @@
 Reunir en un único proyecto Java tres ejercicios independientes:
 
 - **A / Comisiones:** implementado con tasas por tramos, validación monetaria, redondeo y pruebas JUnit 5/Mockito/PIT.
-- **B / Transacciones:** `TransactionRepository`, consultas de fechas con `@DataJpaTest` en H2 y la misma batería en PostgreSQL con Testcontainers.
+- **B / Transacciones:** implementado con `TransactionRepository`; la misma batería `@DataJpaTest` pasa en H2 y PostgreSQL real mediante Testcontainers.
 - **C / Contratos:** consumidor HTTP de `POST /payments/authorize`, contrato Pact (éxito + error), dos simulaciones WireMock y explicación de cómo verificaría el proveedor.
 
 ## Organización
@@ -26,6 +26,8 @@ PaymentTest-Lab-Fase1/
 │   │   │   │   ├── TieredCommissionRateProvider.java
 │   │   │   │   └── CommissionService.java
 │   │   │   ├── transactions/
+│   │   │   │   ├── Transaction.java
+│   │   │   │   └── TransactionRepository.java
 │   │   │   └── payments/
 │   │   └── resources/application.yml
 │   └── test/java/com/paymenttestlab/
@@ -34,12 +36,17 @@ PaymentTest-Lab-Fase1/
 │       │   ├── TieredCommissionRateProviderTest.java
 │       │   └── CommissionServiceTest.java
 │       ├── transactions/
+│       │   ├── TransactionRepositoryTestSupport.java
+│       │   ├── TransactionRepositoryH2Test.java
+│       │   └── TransactionRepositoryPostgresIT.java
 │       └── payments/
 ├── docs/
 │   ├── 01-DISENO-TECNICO.md
 │   ├── 02-PLAN-DE-PRUEBAS.md
 │   └── 03-EVIDENCIAS-Y-ENTREGA.md
 └── evidencias/
+    ├── ejercicio-a/
+    └── ejercicio-b/
 ```
 
 ## Requisitos previos
@@ -62,10 +69,10 @@ PaymentTest-Lab-Fase1/
 ```bash
 java -version
 mvn -version
-mvn clean test
+mvn clean verify
 ```
 
-En la validación registrada, `mvn clean test` ejecutó 17 pruebas: 0 fallos, 0 errores y 0 omitidas. Incluye 16 ejecuciones del Ejercicio A y 1 prueba de arranque del contexto Spring.
+La validación integral actual aprobó 33 pruebas: 25 con Surefire (16 del Ejercicio A, 8 de H2 y 1 de arranque Spring) y 8 con Failsafe en PostgreSQL, sin fallos, errores ni omisiones.
 
 ## Ejercicio A implementado
 
@@ -89,6 +96,23 @@ Resultados registrados: 16 ejecuciones del Ejercicio A aprobadas; la suite compl
 
 Consulta las [evidencias del Ejercicio A](evidencias/ejercicio-a/README.md), que enumeran las siete capturas existentes y explican qué demuestra cada una y sus límites.
 
+## Ejercicio B implementado
+
+`Transaction` mapea la tabla `transactions`, con `Long id` autogenerado, `LocalDateTime occurredAt` y `BigDecimal amount` con precisión 19 y escala 2. `TransactionRepository` extiende `JpaRepository<Transaction, Long>` y ofrece `findByOccurredAtBetweenOrderByOccurredAtAsc(start, end)`, inclusivo en ambos extremos y ordenado cronológicamente.
+
+`TransactionRepositoryTestSupport` define los mismos ocho escenarios para ambas bases. `TransactionRepositoryH2Test` los ejecuta con `@DataJpaTest` y H2 en memoria; `TransactionRepositoryPostgresIT` los hereda para PostgreSQL mediante Testcontainers, con la imagen configurada `postgres:16-alpine`. La prueba usa la URL, el usuario y la contraseña entregados por el contenedor, y Failsafe la ejecuta durante `verify`.
+
+En PowerShell, se pueden repetir estas validaciones:
+
+```powershell
+mvn -Dtest=TransactionRepositoryH2Test test
+docker info
+mvn "-Dit.test=TransactionRepositoryPostgresIT" verify
+mvn clean verify
+```
+
+Según los reportes XML disponibles: H2, 8 pruebas aprobadas; PostgreSQL, 8 pruebas aprobadas; `mvn clean verify`, 33 pruebas aprobadas (25 Surefire y 8 Failsafe), sin fallos, errores ni omisiones. Los reportes no registran el parche exacto de PostgreSQL. El [README de evidencias B](evidencias/ejercicio-b/README.md) documenta los escenarios, comandos, resultados y las tres capturas existentes, con el alcance de cada una.
+
 Para arrancar la aplicación Spring (todavía no hay una API REST propia):
 
 ```bash
@@ -97,7 +121,7 @@ mvn spring-boot:run
 
 La ruta `/` responderá 404, porque todavía no se han agregado controladores. Eso es normal y no indica un error de ejecución.
 
-## Verificación integral cuando B y C estén terminados
+## Verificación integral final cuando C esté implementado
 
 ```bash
 # Unitarias + integración (H2, PostgreSQL en Docker) + contratos HTTP
@@ -107,7 +131,7 @@ mvn clean verify
 mvn clean verify pitest:mutationCoverage
 ```
 
-Estos comandos son una **meta de integración**, no una declaración de que todas las pruebas ya funcionan. Para ejecutar el conjunto completo será necesario tener Docker en funcionamiento.
+`mvn clean verify` ya pasó para el estado actual A+B. Repetir la validación integral y PIT cuando se implemente C; PostgreSQL requiere Docker en funcionamiento.
 
 Al finalizar, el informe PIT se generará normalmente en `target/pit-reports/index.html` y las salidas de Surefire/Failsafe en `target/surefire-reports/` y `target/failsafe-reports/`.
 
@@ -117,7 +141,7 @@ Consulta [docs/01-DISENO-TECNICO.md](docs/01-DISENO-TECNICO.md), [docs/02-PLAN-D
 
 ## Declaración del uso de IA
 
-Se utilizó ChatGPT para analizar la consigna y rúbrica, preparar la estructura y apoyar la implementación y las pruebas del Ejercicio A. Las reglas implementadas son las documentadas para la actividad. Los resultados indicados corresponden a ejecuciones observadas; los ejercicios B y C y sus resultados siguen pendientes.
+Se utilizó ChatGPT para analizar la consigna y rúbrica, preparar la estructura y apoyar el diseño, la implementación, las pruebas y la documentación de los ejercicios A y B. Los resultados indicados corresponden a ejecuciones observadas; el ejercicio C y sus resultados siguen pendientes.
 
 ## Fuentes oficiales de consulta
 

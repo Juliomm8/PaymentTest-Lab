@@ -18,13 +18,19 @@ El paquete actual está en [`evidencias/ejercicio-a/`](../evidencias/ejercicio-a
 
 Se conserva el informe completo en [`evidencias/ejercicio-a/informe-pit/`](../evidencias/ejercicio-a/informe-pit/index.html). El [`índice HTML`](../evidencias/ejercicio-a/informe-pit/index.html) presenta el resumen y enlaza los detalles de paquete y clase. El [`XML de mutaciones`](../evidencias/ejercicio-a/informe-pit/mutations.xml) permite revisar estado, clase, método y prueba que eliminó cada mutante. El informe registra 11 mutantes eliminados, 0 supervivientes, 0 sin cobertura, 100 % de cobertura de mutaciones y 20/20 líneas.
 
+## Ejercicio B: resultados disponibles
+
+La misma batería de ocho casos pasó con H2 y PostgreSQL mediante Testcontainers. Los XML locales registran 8/8 pruebas aprobadas por motor y, para `mvn clean verify`, 33 aprobadas: 25 Surefire (16 de A, 8 de H2 y 1 de contexto Spring) y 8 Failsafe, sin fallos, errores ni omisiones. La imagen configurada es `postgres:16-alpine`; los XML no identifican el parche exacto del servidor. El [README de evidencias B](../evidencias/ejercicio-b/README.md) detalla los reportes y las capturas existentes.
+
+El paquete B incluye tres capturas auténticas: [`08-pruebas-h2.png`](../evidencias/ejercicio-b/08-pruebas-h2.png) muestra la ejecución H2, SQL y ocho pruebas aprobadas, pero no el nombre o versión del motor; [`09-pruebas-postgresql.png`](../evidencias/ejercicio-b/09-pruebas-postgresql.png) muestra la clase PostgreSQL, ocho aprobadas y BUILD SUCCESS de Failsafe, pero no el arranque del contenedor ni la versión exacta; [`10-configuracion-testcontainers.png`](../evidencias/ejercicio-b/10-configuracion-testcontainers.png) muestra las anotaciones, la etiqueta `postgres:16-alpine` y las propiedades dinámicas.
+
 ## Evidencias pendientes
 
-- Los ejercicios B y C siguen pendientes: faltan las pruebas H2/PostgreSQL, Pact y WireMock, y sus evidencias.
-- Falta la ejecución integral final cuando B y C estén completos; no se afirma que `mvn clean verify pitest:mutationCoverage` haya pasado.
+- El Ejercicio C sigue pendiente: faltan las pruebas Pact y WireMock y sus evidencias de contratos.
+- Falta la validación integral con PIT cuando el Ejercicio C esté implementado; no se afirma que `mvn clean verify pitest:mutationCoverage` haya pasado para el estado final A+B+C.
 
 ## Entregable y declaración de IA
 
 El entregable final requiere código fuente, instrucciones reproducibles, evidencias reales, reportes y los artefactos que pida la rúbrica. No se requieren Word ni frontend.
 
-Se utilizó ChatGPT para analizar la rúbrica, planificar y apoyar el diseño, la implementación, las pruebas y la documentación del Ejercicio A. Los resultados citados corresponden a ejecuciones y reportes observados; B y C y sus resultados permanecen pendientes.
+Se utilizó ChatGPT para analizar la rúbrica, planificar y apoyar el diseño, la implementación, las pruebas y la documentación de los ejercicios A y B. Los resultados citados corresponden a ejecuciones y reportes observados; el Ejercicio C y sus resultados permanecen pendientes.

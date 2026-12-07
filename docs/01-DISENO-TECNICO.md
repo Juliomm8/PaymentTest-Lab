@@ -1,6 +1,6 @@
 # Diseño técnico — PaymentTest Lab
 
-**Fase:** 2 de 6. **Estado:** Ejercicio A implementado y verificado; B y C pendientes.
+**Fase:** 3 de 6. **Estado:** Ejercicios A y B implementados y verificados; C pendiente.
 
 ## 1. Alcance y arquitectura
 
@@ -51,19 +51,21 @@ La tasa **se aplica al monto total**, no de forma marginal por segmentos. La com
 
 Los importes, límites y tasas se representan con `BigDecimal`; no se usa aritmética `double`/`float`. `TieredCommissionRateProviderTest` comprueba las tasas en ocho puntos de los tramos. `CommissionServiceTest` prueba el cálculo real, redondeo, validación y las interacciones con Mockito; el mock sustituye solo al proveedor. **Nunca se sustituye el cálculo bajo prueba por un mock.**
 
-## 3. Ejercicio B — TransactionRepository
+## 3. Ejercicio B — TransactionRepository (implementado y verificado)
 
-**Entidad propuesta** `Transaction`:
+La entidad JPA `Transaction` se mapea a `transactions` y contiene:
 
 | Campo | Tipo | Significado |
 |---|---|---|
-| `id` | `Long` | ID autogenerado |
-| `occurredAt` | `LocalDateTime` | Fecha/hora de la transacción |
-| `amount` | `BigDecimal` | Monto en USD |
+| `id` | `Long` | Clave primaria con `GenerationType.IDENTITY` |
+| `occurredAt` | `LocalDateTime` | Fecha/hora no nula de la transacción |
+| `amount` | `BigDecimal` | Monto en USD, precisión 19 y escala 2 |
 
-**Contrato del repositorio:** `findByOccurredAtBetweenOrderByOccurredAtAsc(start, end)`; intervalo **inclusivo** `[start, end]`. Se usarán fechas fijas y la misma batería de datos y expectativas en H2 y en PostgreSQL. Para PostgreSQL se arrancará un contenedor temporal desde Testcontainers (sin una base instalada manualmente).
+`TransactionRepository` extiende `JpaRepository<Transaction, Long>` y define `findByOccurredAtBetweenOrderByOccurredAtAsc(start, end)`, que expresa un intervalo **inclusivo** `[start, end]` y orden ascendente.
 
-Pruebas previstas: interior del rango, exactamente en inicio, exactamente en fin, justo antes, justo después; verificar IDs y orden, no solo conteos; rango vacío y comportamiento definido si inicio es posterior al fin. No usar `MODE=PostgreSQL` en H2: la idea es comparar motores distintos.
+`TransactionRepositoryTestSupport` prepara T3, T0, T2, T4 y T1 en ese orden no cronológico y proporciona los mismos ocho casos a las dos clases concretas. Verifica límites, exclusión de los registros contiguos, orden y los IDs autogenerados, además de intervalos sin coincidencias y con inicio posterior al fin. `TransactionRepositoryH2Test` usa `@DataJpaTest` con H2 en memoria. `TransactionRepositoryPostgresIT` usa `@DataJpaTest`, Testcontainers y `postgres:16-alpine`, con `@AutoConfigureTestDatabase(replace = NONE)` y propiedades JDBC obtenidas directamente del contenedor. Surefire ejecuta H2; Failsafe ejecuta la clase `*IT` durante `verify`. H2 es una base real separada de PostgreSQL, no usa modo de compatibilidad.
+
+**Resultados observados en los reportes XML:** H2 aprobó 8/8 pruebas y PostgreSQL con Testcontainers aprobó las mismas 8/8. `mvn clean verify` terminó en BUILD SUCCESS con 33 pruebas: 25 Surefire (16 de A, 8 de H2 y 1 de contexto Spring) y 8 Failsafe para PostgreSQL, sin fallos, errores ni omisiones. La configuración fija la etiqueta `postgres:16-alpine`; los reportes XML no registran el parche exacto de la versión del servidor. Las tres capturas disponibles y sus límites se describen en [`evidencias/ejercicio-b/README.md`](../evidencias/ejercicio-b/README.md).
 
 ## 4. Ejercicio C — PaymentGatewayClient
 
@@ -115,7 +117,7 @@ No se construyen frontend, login, microservicios, pagos reales, despliegue cloud
 
 ## 7. Riesgos / comprobaciones
 
-1. La fase 1 se validó con JDK 17.0.20.1 y Maven 3.10.0. El Ejercicio A se verificó después con `mvn clean test` (17 pruebas aprobadas) y PIT (11/11 mutantes eliminados). La primera ejecución en otro equipo puede requerir descargar dependencias. Los ejercicios B/C siguen pendientes.
-2. Los tests de PostgreSQL necesitan acceso operativo al motor Docker.
+1. La fase 1 se validó con JDK 17.0.20.1 y Maven 3.10.0. El Ejercicio A se verificó con 17 pruebas y PIT (11/11 mutantes eliminados); el Ejercicio B aprobó H2 y PostgreSQL real con ocho pruebas compartidas por motor. La primera ejecución en otro equipo puede requerir descargar dependencias. El Ejercicio C sigue pendiente.
+2. Las pruebas de PostgreSQL necesitan Docker operativo; la ejecución documentada usó Docker Desktop 29.6.1.
 3. Si surgen conflictos de librerías Pact/WireMock al ejecutar la fase C, se resolverán con resultados reales, no con versiones arbitrarias.
-4. El Ejercicio A cuenta con capturas y un informe PIT incluido en `evidencias/ejercicio-a/`; `02-pruebas-mockito.png` muestra `@Mock`, la inyección del proveedor simulado en el `CommissionService` real y ocho pruebas aprobadas. La captura no muestra verificaciones con `verify`. B y C aún requieren sus propias pruebas y evidencias.
+4. El Ejercicio A cuenta con capturas y un informe PIT incluido en `evidencias/ejercicio-a/`; B tiene tres capturas en `evidencias/ejercicio-b/`. Las capturas de ejecución no muestran explícitamente la versión del motor; la captura de configuración muestra la etiqueta de imagen `postgres:16-alpine`, pero no acredita el parche exacto usado. El Ejercicio C aún requiere sus pruebas y evidencias.
