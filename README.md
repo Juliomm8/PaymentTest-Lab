@@ -43,7 +43,8 @@ PaymentTest-Lab-Fase1/
 ├── docs/
 │   ├── 01-DISENO-TECNICO.md
 │   ├── 02-PLAN-DE-PRUEBAS.md
-│   └── 03-EVIDENCIAS-Y-ENTREGA.md
+│   ├── 03-EVIDENCIAS-Y-ENTREGA.md
+│   └── 04-INCIDENCIAS-Y-RESOLUCIONES.md
 └── evidencias/
     ├── ejercicio-a/
     ├── ejercicio-b/
@@ -63,7 +64,7 @@ PaymentTest-Lab-Fase1/
 2. **Apache Maven 3.10.0** (comprueba con `mvn -version`).
 3. **Docker Desktop**, con motor activo, para las pruebas de PostgreSQL/Testcontainers del Ejercicio B (`docker info`).
 4. **VS Code** con Extension Pack for Java, o IntelliJ IDEA (opcional, para editar).
-5. Conexion a internet en la primera ejecución para descargar dependencias Maven.
+5. Conexión a internet en la primera ejecución para descargar dependencias Maven.
 
 > Docker no es necesario para ejecutar el Ejercicio A. Se requiere para las pruebas de PostgreSQL con Testcontainers del Ejercicio B.
 
