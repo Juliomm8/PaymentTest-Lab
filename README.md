@@ -57,7 +57,7 @@ mvn clean verify pitest:mutationCoverage
 | Cobertura de mutación | **100 %** |
 | Líneas cubiertas por PIT | **20 de 20 (100 %)** |
 
-Estos valores corresponden a la validación local comunicada para el commit `cffde2d`. La insignia superior mostrará por separado el estado real de GitHub Actions una vez que termine la primera ejecución del workflow.
+Estos valores corresponden a la validación local comunicada para el commit `cffde2d`. Además, GitHub Actions repitió la validación sobre `main` en la [ejecución 2 del workflow](https://github.com/Juliomm8/PaymentTest-Lab/actions/runs/47753627542), asociada al commit `c0ff405`: 28 pruebas Surefire, 8 pruebas Failsafe en PostgreSQL, 11 de 11 mutantes eliminados, 20 de 20 líneas cubiertas por PIT y `BUILD SUCCESS`.
 
 ## Integración continua con GitHub Actions
 
@@ -76,6 +76,7 @@ El workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) automatiza la
 3. Ejecuta `mvn clean verify pitest:mutationCoverage`.
 4. Ejecuta las pruebas de integración PostgreSQL con Testcontainers usando Docker del runner.
 5. Publica los reportes Surefire, Failsafe, PIT y el contrato Pact como artefacto de la ejecución, con retención de 14 días.
+6. Usa acciones oficiales fijadas a SHA de commit para evitar que una etiqueta mutable cambie el código ejecutado. Dependabot revisa semanalmente sus actualizaciones.
 
 ```mermaid
 flowchart TD
@@ -91,6 +92,10 @@ flowchart TD
 
 Los reportes descargables se encuentran en **Actions → ejecución del workflow → Artifacts**. El CI comprueba compilación, pruebas automatizadas y mutation testing; no sustituye la verificación de un proveedor Pact real ni una prueba manual de una pasarela de pagos.
 
+### Actualizaciones y revisión de cambios
+
+[`.github/dependabot.yml`](.github/dependabot.yml) programa revisiones semanales de dependencias Maven y acciones de GitHub. Cuando detecta actualizaciones, Dependabot propone Pull Requests para que puedan revisarse y validarse con el CI antes de integrarlas. El archivo [`.github/pull_request_template.md`](.github/pull_request_template.md) recuerda qué debe describirse y comprobarse antes de solicitar una revisión.
+
 ## Requisitos y ejecución local
 
 ### Requisitos
@@ -98,7 +103,7 @@ Los reportes descargables se encuentran en **Actions → ejecución del workflow
 | Herramienta | Versión / uso |
 |---|---|
 | JDK | Java 17 |
-| Maven | 3.10.0 en la validación local documentada |
+| Maven | 3.9.15 en el runner de GitHub Actions; 3.10.0 en la validación local documentada |
 | Docker | Necesario para PostgreSQL/Testcontainers del Ejercicio B |
 | IDE | VS Code o IntelliJ IDEA, opcional |
 
@@ -229,6 +234,8 @@ Las capturas completas y su explicación están organizadas por ejercicio. Estas
 ```text
 PaymentTest-Lab/
 ├── .github/
+│   ├── dependabot.yml
+│   ├── pull_request_template.md
 │   └── workflows/
 │       └── ci.yml
 ├── docs/
