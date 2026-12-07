@@ -20,17 +20,28 @@ Se conserva el informe completo en [`evidencias/ejercicio-a/informe-pit/`](../ev
 
 ## Ejercicio B: resultados disponibles
 
-La misma batería de ocho casos pasó con H2 y PostgreSQL mediante Testcontainers. Los XML locales registran 8/8 pruebas aprobadas por motor y, para `mvn clean verify`, 33 aprobadas: 25 Surefire (16 de A, 8 de H2 y 1 de contexto Spring) y 8 Failsafe, sin fallos, errores ni omisiones. La imagen configurada es `postgres:16-alpine`; los XML no identifican el parche exacto del servidor. El [README de evidencias B](../evidencias/ejercicio-b/README.md) detalla los reportes y las capturas existentes.
+En la validación de la fase A+B, la misma batería de ocho casos pasó con H2 y PostgreSQL mediante Testcontainers. Los XML de esa ejecución registraron 8/8 pruebas aprobadas por motor y `mvn clean verify` con 33 aprobadas: 25 Surefire (16 de A, 8 de H2 y 1 de contexto Spring) y 8 Failsafe, sin fallos, errores ni omisiones. La imagen configurada fue `postgres:16-alpine`; los XML no identificaban el parche exacto del servidor. El [README de evidencias B](../evidencias/ejercicio-b/README.md) conserva esos resultados y las capturas de la fase.
 
 El paquete B incluye tres capturas auténticas: [`08-pruebas-h2.png`](../evidencias/ejercicio-b/08-pruebas-h2.png) muestra la ejecución H2, SQL y ocho pruebas aprobadas, pero no el nombre o versión del motor; [`09-pruebas-postgresql.png`](../evidencias/ejercicio-b/09-pruebas-postgresql.png) muestra la clase PostgreSQL, ocho aprobadas y BUILD SUCCESS de Failsafe, pero no el arranque del contenedor ni la versión exacta; [`10-configuracion-testcontainers.png`](../evidencias/ejercicio-b/10-configuracion-testcontainers.png) muestra las anotaciones, la etiqueta `postgres:16-alpine` y las propiedades dinámicas.
 
-## Evidencias pendientes
+## Ejercicio C: capturas, contrato y resultados
 
-- El Ejercicio C sigue pendiente: faltan las pruebas Pact y WireMock y sus evidencias de contratos.
-- Falta la validación integral con PIT cuando el Ejercicio C esté implementado; no se afirma que `mvn clean verify pitest:mutationCoverage` haya pasado para el estado final A+B+C.
+Los cinco PNG y el contrato JSON están presentes en [`evidencias/ejercicio-c/`](../evidencias/ejercicio-c/README.md). La inspección visual de las capturas encontró estas correspondencias:
+
+| Captura | Contenido observado | Alcance |
+|---|---|---|
+| [`11-pact-consumer.png`](../evidencias/ejercicio-c/11-pact-consumer.png) | Terminal ejecutando `mvn "-Dtest=PaymentGatewayClientPactTest" test`; muestra 1 prueba aprobada, 0 fallos, 0 errores y `BUILD SUCCESS`. | Evidencia la prueba Pact Consumer y la escritura del contrato. |
+| [`12-contrato-pact-aprobado.png`](../evidencias/ejercicio-c/12-contrato-pact-aprobado.png) | Contrato JSON con consumer `PaymentTestLab`, solicitud `TX-001` y respuesta aprobada HTTP 200. | Evidencia la interacción de aprobación. |
+| [`13-contrato-pact-rechazado.png`](../evidencias/ejercicio-c/13-contrato-pact-rechazado.png) | Contrato JSON con respuesta HTTP 422, `PAYMENT_DECLINED` y `Pago rechazado`. | Evidencia la interacción de rechazo. |
+| [`14-pruebas-wiremock.png`](../evidencias/ejercicio-c/14-pruebas-wiremock.png) | Salida de `PaymentGatewayClientWireMockTest`: 2 pruebas aprobadas, sin fallos ni errores, `BUILD SUCCESS`. | Evidencia los escenarios WireMock. |
+| [`15-validacion-integral.png`](../evidencias/ejercicio-c/15-validacion-integral.png) | Terminal ejecutando `mvn clean verify`; muestra 8 pruebas Failsafe de PostgreSQL aprobadas y `BUILD SUCCESS`. | Evidencia la validación integral. El conteo Surefire y el total de 36 pruebas se consultan en los XML. |
+
+Los XML actuales registran 28 pruebas Surefire y 8 Failsafe: 36 en total, con 0 fallos, 0 errores y 0 omitidas. El contrato JSON contiene dos interacciones Pact V3 para `PaymentTestLab` y `PaymentGatewayProvider`: autorización HTTP 200 y rechazo HTTP 422. Las pruebas son del consumidor; no hay proveedor real ni se ha ejecutado verificación del lado proveedor. La captura 15 muestra la ejecución integral y el resultado de Failsafe; el desglose completo de Surefire/Failsafe está en los XML. La descripción detallada está en el [README de evidencias C](../evidencias/ejercicio-c/README.md).
+
+Una ejecución anterior documentada de `mvn clean verify pitest:mutationCoverage` está registrada como aprobada para A+B+C; PIT eliminó 11/11 mutantes de las clases del Ejercicio A.
 
 ## Entregable y declaración de IA
 
 El entregable final requiere código fuente, instrucciones reproducibles, evidencias reales, reportes y los artefactos que pida la rúbrica. No se requieren Word ni frontend.
 
-Se utilizó ChatGPT para analizar la rúbrica, planificar y apoyar el diseño, la implementación, las pruebas y la documentación de los ejercicios A y B. Los resultados citados corresponden a ejecuciones y reportes observados; el Ejercicio C y sus resultados permanecen pendientes.
+Se utilizó ChatGPT para analizar la rúbrica, planificar y apoyar el diseño, la implementación, las pruebas y la documentación de los ejercicios A, B y C. Los resultados citados corresponden a ejecuciones y reportes observados. La verificación real del proveedor Pact queda fuera del alcance porque no existe un servicio proveedor en el proyecto.
