@@ -17,7 +17,7 @@
   <img src="https://img.shields.io/badge/PIT-11%2F11%20mutantes-5B4B8A" alt="PIT: 11 de 11 mutantes eliminados en Ejercicio A">
 </p>
 
-PaymentTest Lab reúne tres ejercicios independientes en un proyecto Java 17 y Maven. El laboratorio muestra cómo probar reglas de negocio, persistencia en motores distintos y comunicación HTTP mediante contratos y servicios simulados. La [página de presentación](https://juliomm8.github.io/PaymentTest-Lab/) ofrece un recorrido visual y permite ampliar las quince capturas reales.
+PaymentTest Lab reúne tres ejercicios independientes en un proyecto Java 17 y Maven. El laboratorio muestra cómo probar reglas de negocio, persistencia en motores distintos y comunicación HTTP mediante contratos y servicios simulados. La [página de presentación](https://juliomm8.github.io/PaymentTest-Lab/) ofrece un recorrido responsive, búsqueda y filtros para explorar las quince capturas originales, ampliarlas y abrir sus archivos sin recortarlas.
 
 > **Alcance:** se prueba un cliente de autorización de pagos. No hay pasarela de pagos ni proveedor HTTP real; Pact verifica las expectativas desde el consumidor y deja un contrato para una futura verificación del lado proveedor.
 
@@ -49,7 +49,7 @@ El workflow CI de <code>main</code> tiene una ejecución remota completada con �
 ### Resumen técnico
 
 - **A:** <code>CommissionRateProvider</code> define el contrato; <code>TieredCommissionRateProvider</code> selecciona la tasa; <code>CommissionService</code> valida, calcula y redondea. El cálculo usa importes, tasas y límites <code>BigDecimal</code>.
-- **B:** <code>TransactionRepository</code> consulta el intervalo por fecha; <code>TransactionRepositoryTestSupport</code> comparte los ocho escenarios entre H2 y PostgreSQL. La captura 08 de B tiene una discrepancia visible entre el comando y el resumen; sus límites están explicados en el [README de evidencias B](evidencias/ejercicio-b/README.md).
+- **B:** <code>TransactionRepository</code> consulta el intervalo por fecha; <code>TransactionRepositoryTestSupport</code> comparte los ocho escenarios entre H2 y PostgreSQL. La captura 08 muestra el comando y el resumen H2, pero deja abierta una pestaña del editor de A; su límite de contexto está explicado en el [README de evidencias B](evidencias/ejercicio-b/README.md).
 - **C:** Pact genera el contrato del consumidor y WireMock simula respuestas HTTP. El JSON contiene aprobación <code>TX-001</code> y rechazo <code>TX-002</code>; no se contacta ningún proveedor real.
 
 ## Integración continua
@@ -68,7 +68,7 @@ PIT · clases de comisiones
         ↓
 Reportes y contrato Pact</pre>
 
-El [workflow de GitHub Pages](.github/workflows/pages.yml) está separado del CI. Publica el sitio estático desde <code>feature/github-pages-showcase</code> para revisión y desde <code>main</code> después de integrarlo. La aplicación Spring Boot no incluye una interfaz de usuario; el sitio de <code>site/</code> es una presentación académica separada y no agrega funcionalidad al producto Java.
+El [workflow de GitHub Pages](.github/workflows/pages.yml) está separado del CI. Publica el sitio estático desde <code>feature/github-pages-showcase</code> para revisión y desde <code>main</code> después de integrarlo. El portfolio incluye navegación adaptable, búsqueda y filtros, visor accesible para las capturas, accesos al informe PIT y al contrato Pact, y comandos reproducibles. La aplicación Spring Boot no incluye una interfaz de usuario; el sitio de <code>site/</code> es una presentación académica separada y no agrega funcionalidad al producto Java.
 
 ## Requisitos y ejecución
 
@@ -102,10 +102,10 @@ Los reportes bajo <code>target/</code> son generados y están excluidos de Git. 
 
 ## Evidencias y documentación
 
-La [galería de GitHub Pages](https://juliomm8.github.io/PaymentTest-Lab/#evidencias) agrupa las capturas 01 a 15 y permite abrirlas en tamaño completo. Cada README de evidencias explica lo que la captura demuestra y sus límites:
+La [galería de GitHub Pages](https://juliomm8.github.io/PaymentTest-Lab/#evidencias) agrupa las capturas 01 a 15. Se puede filtrar por ejercicio, buscar por número, título o descripción, abrir cada imagen completa con navegación de teclado y abrir el archivo original; los PNG se conservan sin cambios. Cada README de evidencias explica lo que la captura demuestra y sus límites:
 
 - [Ejercicio A](evidencias/ejercicio-a/README.md): siete capturas y reporte PIT HTML/XML.
-- [Ejercicio B](evidencias/ejercicio-b/README.md): tres capturas y ocho escenarios por motor. La captura 08 no basta para identificar el motor por la discrepancia de la línea de comando.
+- [Ejercicio B](evidencias/ejercicio-b/README.md): tres capturas y ocho escenarios por motor. La captura 08 muestra una terminal H2, pero el editor abierto conserva una captura de A; los XML son la referencia para los resultados por motor.
 - [Ejercicio C](evidencias/ejercicio-c/README.md): cinco capturas y contrato Pact JSON.
 
 Documentación técnica: [diseño técnico](docs/01-DISENO-TECNICO.md) · [plan de pruebas](docs/02-PLAN-DE-PRUEBAS.md) · [evidencias y entrega](docs/03-EVIDENCIAS-Y-ENTREGA.md) · [incidencias y resoluciones](docs/04-INCIDENCIAS-Y-RESOLUCIONES.md).
@@ -131,7 +131,7 @@ Documentación técnica: [diseño técnico](docs/01-DISENO-TECNICO.md) · [plan 
 - Los importes del Ejercicio A son reglas didácticas, no una tarifa bancaria.
 - El Ejercicio B comprueba los mismos ocho escenarios en H2 y en PostgreSQL; no afirma que los motores sean idénticos.
 - El Ejercicio C no tiene proveedor real y su contrato no se ha verificado desde el lado proveedor.
-- La captura 08 de B conserva una discrepancia entre el comando visible de PostgresIT/Failsafe y el resumen de H2. No se retocó la imagen; la documentación dirige a los XML para confirmar los resultados por motor.
+- La captura 08 de B muestra el comando y el resumen de H2, mientras la pestaña de edición visible corresponde a una captura de A. No se retocó la imagen; para confirmar los resultados por motor, la documentación dirige a los XML Surefire y Failsafe.
 - PostgreSQL requiere Docker operativo para la ejecución local con Testcontainers.
 - Se observaron advertencias no bloqueantes por metadatos Maven/certificado, clases duplicadas de <code>org.json.JSONObject</code> y la integración opcional Arcmutate-Spring de PIT. No se cambiaron dependencias para ocultarlas.
 

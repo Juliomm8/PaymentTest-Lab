@@ -40,7 +40,7 @@ La **misma batería de ocho casos y resultados esperados** se ejecuta en ambos m
 | `TransactionRepositoryPostgresIT` con PostgreSQL/Testcontainers | 8 | 8 aprobadas; 0 fallos, 0 errores, 0 omitidas |
 | `mvn clean verify` | 33 | 25 Surefire (16 de A, 8 de H2 y 1 de contexto Spring) + 8 Failsafe; 0 fallos, 0 errores, 0 omitidas |
 
-La imagen configurada para Testcontainers es `postgres:16-alpine`. Los XML confirman los resultados y conteos, pero no registran el parche exacto del servidor PostgreSQL. La captura 08 muestra ocho resultados cuyo resumen identifica H2, aunque el comando visible menciona PostgresIT y verify; por esa discrepancia no demuestra por sí sola qué motor generó la salida. El XML de Surefire confirma H2 y el XML de Failsafe confirma PostgreSQL. Las capturas y sus límites se explican en el [README de evidencias B](../evidencias/ejercicio-b/README.md).
+La imagen configurada para Testcontainers es `postgres:16-alpine`. Los XML confirman los resultados y conteos, pero no registran el parche exacto del servidor PostgreSQL. La captura 08 muestra el comando `TransactionRepositoryH2Test`, su SQL y ocho aprobadas; la pestaña del editor de VS Code conserva una captura de A, por lo que su contexto visual es mixto. El XML de Surefire confirma H2 y el XML de Failsafe confirma PostgreSQL. Las capturas y sus límites se explican en el [README de evidencias B](../evidencias/ejercicio-b/README.md).
 
 ### Diferencias entre H2 y PostgreSQL
 
