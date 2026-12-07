@@ -1,6 +1,6 @@
 # Plan de pruebas y cobertura de la rúbrica
 
-**Los ejercicios A y B están implementados y verificados; C sigue pendiente.** Esta matriz registra los casos y resultados observados y conserva lo planificado para C.
+**Los ejercicios A, B y C están implementados y verificados mediante sus pruebas.** Esta matriz registra los casos y resultados observados. No se ha ejecutado verificación del proveedor Pact porque no hay un proveedor disponible.
 
 ## A — Pruebas unitarias y mutation testing (3,5 puntos, implementado)
 
@@ -40,22 +40,41 @@ La **misma batería de ocho casos y resultados esperados** se ejecuta en ambos m
 | `TransactionRepositoryPostgresIT` con PostgreSQL/Testcontainers | 8 | 8 aprobadas; 0 fallos, 0 errores, 0 omitidas |
 | `mvn clean verify` | 33 | 25 Surefire (16 de A, 8 de H2 y 1 de contexto Spring) + 8 Failsafe; 0 fallos, 0 errores, 0 omitidas |
 
-La imagen configurada para Testcontainers es `postgres:16-alpine`. Los XML confirman los resultados y conteos, pero no registran el parche exacto del servidor PostgreSQL. Las capturas disponibles y lo que cada una permite verificar están descritos en el [README de evidencias B](../evidencias/ejercicio-b/README.md): H2 muestra la ejecución y el SQL generado; PostgreSQL muestra la clase de integración y el resultado de Failsafe; la tercera captura muestra la configuración de Testcontainers.
+La imagen configurada para Testcontainers es `postgres:16-alpine`. Los XML confirman los resultados y conteos, pero no registran el parche exacto del servidor PostgreSQL. Las capturas disponibles y lo que cada una permite verificar están descritos en el [README de evidencias B](../evidencias/ejercicio-b/README.md).
 
-## C — Pact y WireMock (2,5 puntos)
+### Diferencias entre H2 y PostgreSQL
 
-| Escenario | Contrato Pact | WireMock | Expectativa consumidor |
+| Aspecto | H2 | PostgreSQL con Testcontainers |
+|---|---|---|
+| Tipo de ejecución | Base embebida en memoria, iniciada para el contexto de prueba. | Servidor PostgreSQL real dentro de un contenedor Docker. |
+| Motor y dialecto | Ejecuta las consultas con el motor y dialecto de H2. | Ejecuta las consultas con el motor y dialecto propios de PostgreSQL. |
+| Conexión | Spring configura la conexión local de pruebas. | `@DynamicPropertySource` obtiene URL JDBC, usuario y contraseña del contenedor. |
+| Ciclo de vida | La base temporal se crea y se descarta con el contexto de prueba. | Testcontainers inicia y detiene el contenedor; requiere Docker operativo. |
+| Qué permite comprobar | Verificación rápida de mapeos JPA y comportamiento de la consulta. | Comprobación adicional sobre el motor PostgreSQL real, evitando asumir que H2 reproduce todas sus particularidades. |
+
+La misma batería de ocho escenarios pasó en ambos motores. No se observaron diferencias de resultado en los casos probados; la ejecución en PostgreSQL aporta una comprobación adicional de compatibilidad con ese motor, no una afirmación de que H2 y PostgreSQL sean idénticos.
+
+## C — Pact y WireMock (2,5 puntos, implementado y verificado)
+
+| Escenario | Interacción Pact V3 | Prueba WireMock | Resultado verificado |
 |---|---|---|---|
-| Éxito | 200 + `authorizationId`, `status=APPROVED` | 200 con cuerpo JSON | Interpreta autorizacion |
-| Rechazo | 422 + `code`, `message` | 422 con cuerpo JSON | Maneja rechazo de forma controlada |
+| Autorización | `TX-001`, `120.00 USD` → HTTP 200, `AUTH-001`, `APPROVED` | Verifica POST, ruta, Content-Type y JSON; devuelve la respuesta 200 | El cliente deserializa `PaymentAuthorizationResponse` |
+| Rechazo | `TX-002`, `120.00 USD` → HTTP 422, `PAYMENT_DECLINED`, `Pago rechazado` | Verifica POST, ruta, Content-Type y JSON; devuelve la respuesta 422 | Lanza `PaymentDeclinedException` con código y mensaje conservados |
 
-**Evidencia:** Pact generado por el consumidor, pruebas Pact aprobadas, dos pruebas WireMock aprobadas, explicación de los pasos de verificación del proveedor (no afirmar verificación real si no existe proveedor).
+`PaymentGatewayClientPactTest` usa el cliente real contra el MockServer de Pact y registra ambas interacciones en un mismo contrato V3. `PaymentGatewayClientWireMockTest` implementa dos pruebas independientes en puerto dinámico. El contrato generado automáticamente se conserva en [`evidencias/ejercicio-c/contratos/PaymentTestLab-PaymentGatewayProvider.json`](../evidencias/ejercicio-c/contratos/PaymentTestLab-PaymentGatewayProvider.json). La configuración fija la ruta mediante `pact.rootDir` en Surefire.
+
+**Resultados observados:** los XML actuales registran 3 pruebas C aprobadas (1 Pact y 2 WireMock); Surefire registró 28 pruebas y Failsafe 8, para 36 en `mvn clean verify`, con 0 fallos, 0 errores y 0 omitidas. El desglose de Surefire es 16 de A, 8 de H2, 1 de contexto Spring y 3 de C; Failsafe registra 8 pruebas de PostgreSQL/Testcontainers. En una ejecución PIT documentada, `mvn clean verify pitest:mutationCoverage` terminó en BUILD SUCCESS y PIT eliminó 11/11 mutantes del Ejercicio A.
+
+**Cómo se verificaría el proveedor cuando exista:** el proyecto proveedor cargaría el contrato JSON generado por el consumidor, prepararía los estados de proveedor declarados para TX-001 y TX-002, iniciaría su endpoint real y ejecutaría el verificador Pact contra ese endpoint. El resultado debería comprobar que las respuestas reales cumplen los estados, códigos HTTP y cuerpos definidos en el contrato. Este procedimiento está descrito, pero **no se ejecutó**, porque el repositorio no contiene un proveedor ni un endpoint real. No debe confundirse la prueba Pact Consumer con una verificación de proveedor.
+
+Los cinco PNG están presentes y se describen en [`evidencias/ejercicio-c/README.md`](../evidencias/ejercicio-c/README.md). La captura 11 muestra `PaymentGatewayClientPactTest` con 1 prueba aprobada y `BUILD SUCCESS`; 12 y 13 muestran las interacciones aprobada y rechazada; 14 muestra 2 pruebas WireMock aprobadas; 15 muestra `mvn clean verify`, las 8 pruebas Failsafe aprobadas y `BUILD SUCCESS`. La captura 15 no muestra el resumen de Surefire ni el total 36, que sí constan en los XML actuales.
 
 ## Entrega reproducible (1 punto)
 
-- [ ] Una ejecución final de `mvn clean verify pitest:mutationCoverage` aprobada (requiere Docker).
-- [ ] README claro con prerequisitos, comandos y rutas de reportes.
-- [ ] Capturas auténticas y legibles en `evidencias/`.
-- [ ] Análisis de mutantes y diferencias H2/Postgres.
-- [ ] Declaración de IA: herramienta, uso y decisiones/cambios propios.
-- [ ] ZIP abre y compila en el equipo del estudiante.
+- [x] `mvn clean verify` ejecuta la suite completa: 36 pruebas Surefire/Failsafe, con Docker activo para PostgreSQL.
+- [x] `mvn clean verify pitest:mutationCoverage` ejecuta la validación integral y el análisis PIT.
+- [x] README con JDK, Maven, Docker, comandos y ubicación de reportes.
+- [x] Capturas de A, B y C; informe PIT HTML/XML y contrato Pact JSON.
+- [x] Análisis de los 11 mutantes eliminados y comparación H2/PostgreSQL.
+- [x] Declaración de ChatGPT y Codex, su uso y las decisiones revisadas por criterio propio.
+- [x] Limitaciones declaradas: no hay proveedor real para ejecutar la verificación Pact del lado proveedor.
