@@ -1,0 +1,58 @@
+name: CI - Maven, Tests y PIT
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test-mutation:
+    name: Build, pruebas e informe PIT
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 17 y caché Maven
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Verificar versiones del entorno
+        run: |
+          java -version
+          mvn --version
+          docker --version
+
+      # GitHub-hosted runners incluyen Docker; Testcontainers inicia PostgreSQL
+      # con la misma imagen declarada en TransactionRepositoryPostgresIT.
+      - name: Ejecutar pruebas, integración PostgreSQL y mutation testing
+        run: mvn --batch-mode --no-transfer-progress clean verify pitest:mutationCoverage
+
+      - name: Publicar reportes de pruebas, PIT y contrato Pact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: paymenttest-lab-reportes-${{ github.run_number }}
+          path: |
+            target/surefire-reports/**
+            target/failsafe-reports/**
+            target/pit-reports/**
+            evidencias/ejercicio-c/contratos/PaymentTestLab-PaymentGatewayProvider.json
+          if-no-files-found: warn
+          retention-days: 14
