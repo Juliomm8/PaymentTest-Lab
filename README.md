@@ -6,6 +6,10 @@
 </p>
 
 <p align="center">
+  <a href="https://juliomm8.github.io/PaymentTest-Lab/"><strong>↗ Abrir portfolio y galería de evidencias</strong></a>
+</p>
+
+<p align="center">
   <a href="https://github.com/Juliomm8/PaymentTest-Lab/actions/workflows/ci.yml">
     <img src="https://github.com/Juliomm8/PaymentTest-Lab/actions/workflows/ci.yml/badge.svg?branch=main" alt="Estado del CI en main"/>
   </a>
@@ -22,6 +26,7 @@ PaymentTest Lab reúne tres ejercicios independientes en un único proyecto Mave
 ## Navegación
 
 - [Resumen de los ejercicios](#ejercicios)
+- [Portfolio y galería de evidencias](#portfolio-y-galería-de-evidencias)
 - [Resultados de validación](#resultados-de-validación)
 - [Integración continua con GitHub Actions](#integración-continua-con-github-actions)
 - [Requisitos y ejecución local](#requisitos-y-ejecución-local)
@@ -29,6 +34,15 @@ PaymentTest Lab reúne tres ejercicios independientes en un único proyecto Mave
 - [Estructura del proyecto](#estructura-del-proyecto)
 - [Limitaciones conocidas](#limitaciones-conocidas)
 - [Uso de herramientas de IA](#uso-de-herramientas-de-ia)
+
+## Relación con la rúbrica
+
+| Criterio | Puntos | Evidencia principal |
+|---|---:|---|
+| A · Pruebas unitarias | 3,5 | Casos límite, redondeo, estructura AAA, nombres claros e informe PIT. PIT eliminó 11/11 mutantes; no quedaron mutantes supervivientes. |
+| B · Integración | 3,0 | `@DataJpaTest`, consulta por rango de fechas y los mismos ocho escenarios en PostgreSQL con Testcontainers. |
+| C · Contratos | 2,5 | Contrato Pact con aprobación y rechazo, más dos pruebas independientes con WireMock. |
+| Entrega | 1,0 | Código Maven reproducible, instrucciones, CI y capturas de pruebas aprobadas. |
 
 ## Ejercicios
 
@@ -95,6 +109,12 @@ Los reportes descargables se encuentran en **Actions → ejecución del workflow
 ### Actualizaciones y revisión de cambios
 
 [`.github/dependabot.yml`](.github/dependabot.yml) programa revisiones semanales de dependencias Maven y acciones de GitHub. Cuando detecta actualizaciones, Dependabot propone Pull Requests para que puedan revisarse y validarse con el CI antes de integrarlas. El archivo [`.github/pull_request_template.md`](.github/pull_request_template.md) recuerda qué debe describirse y comprobarse antes de solicitar una revisión.
+
+## Portfolio y galería de evidencias
+
+La [presentación publicada en GitHub Pages](https://juliomm8.github.io/PaymentTest-Lab/) reúne los tres ejercicios, los resultados, la documentación y las quince capturas originales. Incluye búsqueda, filtros por ejercicio y un visor para ampliar las imágenes. El sitio es estático y está separado de la aplicación Spring Boot: no agrega una interfaz ni dependencias al proyecto Java.
+
+El workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml) prepara el contenido de `site/` junto con `docs/`, `evidencias/`, el README y el POM. Se ejecuta al publicar cambios en `main` y en la rama de presentación, y también puede iniciarse manualmente. El CI de Maven y el despliegue de Pages son procesos independientes.
 
 ## Requisitos y ejecución local
 
@@ -163,7 +183,7 @@ El paquete `com.paymenttestlab.commissions` separa el contrato `CommissionRatePr
 
 El servicio rechaza montos nulos y negativos, acepta cero y redondea a dos decimales con `RoundingMode.HALF_UP`. Los cálculos utilizan `BigDecimal`.
 
-Las pruebas verifican los límites de cada tramo, valores inmediatamente anteriores y posteriores, redondeo, monto cero, entradas inválidas e interacciones con el proveedor simulado.
+Las pruebas siguen la estructura preparar–ejecutar–verificar (Arrange–Act–Assert) y usan nombres que describen el comportamiento. Verifican los límites de cada tramo, valores inmediatamente anteriores y posteriores, redondeo, monto cero, entradas inválidas e interacciones con el proveedor simulado. PIT generó 11 mutantes y las pruebas eliminaron los 11: no quedaron mutantes vivos o supervivientes; el XML permite revisar el estado y la prueba que eliminó cada uno.
 
 **Evidencias:** [README de evidencias A](evidencias/ejercicio-a/README.md) · [Informe PIT HTML](evidencias/ejercicio-a/informe-pit/index.html) · [Mutaciones XML](evidencias/ejercicio-a/informe-pit/mutations.xml)
 
@@ -237,12 +257,14 @@ PaymentTest-Lab/
 │   ├── dependabot.yml
 │   ├── pull_request_template.md
 │   └── workflows/
-│       └── ci.yml
+│       ├── ci.yml
+│       └── pages.yml
 ├── docs/
 │   ├── 01-DISENO-TECNICO.md
 │   ├── 02-PLAN-DE-PRUEBAS.md
 │   ├── 03-EVIDENCIAS-Y-ENTREGA.md
 │   └── 04-INCIDENCIAS-Y-RESOLUCIONES.md
+├── site/                  # Portfolio estático de evaluación
 ├── evidencias/
 │   ├── ejercicio-a/
 │   ├── ejercicio-b/

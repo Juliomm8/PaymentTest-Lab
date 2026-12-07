@@ -62,6 +62,9 @@ No se cambiaron dependencias ni versiones para ocultar estas advertencias. Los c
 - **Verificación Pact del proveedor:** el contrato incluye aprobación HTTP 200 y rechazo HTTP 422, y se describe cómo un proveedor podría cargarlo, preparar sus estados y ejecutar un verificador contra su endpoint. El repositorio no contiene proveedor ni endpoint real; esa verificación no se ejecutó.
 - **Reportes Maven:** `target/` está excluida de Git. Los XML Surefire/Failsafe se generan al ejecutar Maven localmente; las capturas y el informe PIT versionado permiten revisar las evidencias incluidas, pero no se debe presentar un XML local ignorado como si estuviera publicado en el repositorio.
 
+### Discrepancia de la captura 08 del Ejercicio B
+
+La inspección directa del PNG actual de <code>evidencias/ejercicio-b/08-pruebas-h2.png</code> muestra en la terminal el comando <code>TransactionRepositoryH2Test</code>, SQL de Hibernate y ocho pruebas con ese nombre. La pestaña activa del editor, en cambio, conserva abierta la captura 05 de A; ese contexto mixto se deja señalado, y los XML de Surefire/Failsafe siguen siendo la fuente verificable para separar los resultados por motor. La imagen 09 muestra `TransactionRepositoryPostgresIT` y Failsafe; la captura 10 muestra la configuración con Testcontainers. Ninguna captura de ejecución identifica la versión exacta del motor.
 ## 6. Estado final registrado
 
 - `mvn clean verify`: 36 pruebas (28 Surefire y 8 Failsafe), 0 fallos, 0 errores y 0 omitidas.
