@@ -1,183 +1,278 @@
-# PaymentTest Lab — Estrategia de Pruebas (UDLA)
+# PaymentTest Lab
 
-> **Estado de entrega: completo — Ejercicios A, B y C implementados y verificados.**
-> Las pruebas de C verifican el consumidor con Pact y WireMock; no existe un proveedor real para verificar.
-> Los tres ejercicios se mantienen separados por responsabilidad dentro de un único proyecto Maven.
+<p align="center">
+  <strong>Laboratorio de pruebas unitarias, integración y contratos</strong><br/>
+  <sub>Diseño y Arquitectura de Software · UDLA</sub>
+</p>
 
-## Objetivo
+<p align="center">
+  <a href="https://github.com/Juliomm8/PaymentTest-Lab/actions/workflows/ci.yml">
+    <img src="https://github.com/Juliomm8/PaymentTest-Lab/actions/workflows/ci.yml/badge.svg?branch=main" alt="Estado del CI en main"/>
+  </a>
+  <img src="https://img.shields.io/badge/Java-17-ED8B00?logo=openjdk&logoColor=white" alt="Java 17"/>
+  <img src="https://img.shields.io/badge/Spring%20Boot-3.5.16-6DB33F?logo=springboot&logoColor=white" alt="Spring Boot 3.5.16"/>
+  <img src="https://img.shields.io/badge/Maven-3.10.0-C71A36?logo=apachemaven&logoColor=white" alt="Maven 3.10.0"/>
+  <img src="https://img.shields.io/badge/Mutation%20testing-PIT-5B4B8A" alt="PIT mutation testing"/>
+</p>
 
-Reunir en un único proyecto Java tres ejercicios independientes:
+PaymentTest Lab reúne tres ejercicios independientes en un único proyecto Maven. El objetivo es demostrar cómo probar reglas de negocio, persistencia con distintos motores de base de datos y comunicación HTTP mediante contratos y servicios simulados.
 
-- **A / Comisiones:** implementado con tasas por tramos, validación monetaria, redondeo y pruebas JUnit 5/Mockito/PIT.
-- **B / Transacciones:** implementado con `TransactionRepository`; la misma batería `@DataJpaTest` pasa en H2 y PostgreSQL real mediante Testcontainers.
-- **C / Contratos:** cliente HTTP para `POST /payments/authorize`, contrato de consumidor Pact con éxito y rechazo, y dos simulaciones WireMock. No se conecta a una pasarela ni se afirma que un proveedor real haya verificado el contrato.
+> **Alcance:** el proyecto prueba un cliente de autorización de pagos; no realiza transacciones reales ni incluye una implementación del proveedor. Pact verifica el contrato desde el consumidor y deja preparado el artefacto para una futura verificación del proveedor.
 
-## Organización
+## Navegación
 
+- [Resumen de los ejercicios](#ejercicios)
+- [Resultados de validación](#resultados-de-validación)
+- [Integración continua con GitHub Actions](#integración-continua-con-github-actions)
+- [Requisitos y ejecución local](#requisitos-y-ejecución-local)
+- [Evidencias y documentación](#evidencias-y-documentación)
+- [Estructura del proyecto](#estructura-del-proyecto)
+- [Limitaciones conocidas](#limitaciones-conocidas)
+- [Uso de herramientas de IA](#uso-de-herramientas-de-ia)
+
+## Ejercicios
+
+| Ejercicio | Qué se implementó | Cómo se comprueba |
+|---|---|---|
+| **A · Unitarias y mutation testing** | Cálculo de comisiones por tramos, validación de montos y redondeo con `BigDecimal`. Mockito aísla el proveedor de tasas. | JUnit 5, pruebas de límites y redondeo, Mockito y PIT. |
+| **B · Integración con base de datos** | Consulta de transacciones por intervalo de fechas, inclusiva en ambos extremos y ordenada cronológicamente. | La misma batería de 8 escenarios con `@DataJpaTest` en H2 y PostgreSQL mediante Testcontainers. |
+| **C · Contratos HTTP** | Cliente `RestClient` para `POST /payments/authorize`, con respuesta aprobada y rechazo de negocio. | Una prueba Pact Consumer con dos interacciones y dos pruebas independientes con WireMock. |
+
+## Resultados de validación
+
+La última ejecución local reportada sobre `main` utilizó JDK 17.0.20.1, Maven 3.10.0 y Docker operativo. El comando ejecutado fue:
+
+```bash
+mvn clean verify pitest:mutationCoverage
 ```
-PaymentTest-Lab-Fase1/
-├── pom.xml
-├── src/
-│   ├── main/
-│   │   ├── java/com/paymenttestlab/
-│   │   │   ├── PaymentTestLabApplication.java
-│   │   │   ├── commissions/
-│   │   │   │   ├── CommissionRateProvider.java
-│   │   │   │   ├── TieredCommissionRateProvider.java
-│   │   │   │   └── CommissionService.java
-│   │   │   ├── transactions/
-│   │   │   │   ├── Transaction.java
-│   │   │   │   └── TransactionRepository.java
-│   │   │   └── payments/
-│   │   └── resources/application.yml
-│   └── test/java/com/paymenttestlab/
-│       ├── PaymentTestLabApplicationTest.java
-│       ├── commissions/
-│       │   ├── TieredCommissionRateProviderTest.java
-│       │   └── CommissionServiceTest.java
-│       ├── transactions/
-│       │   ├── TransactionRepositoryTestSupport.java
-│       │   ├── TransactionRepositoryH2Test.java
-│       │   └── TransactionRepositoryPostgresIT.java
-│       └── payments/
+
+| Verificación | Resultado reportado |
+|---|---:|
+| Surefire · pruebas unitarias y de contexto | **28 aprobadas** |
+| Failsafe · integración PostgreSQL | **8 aprobadas** |
+| Total | **36 aprobadas** |
+| Fallos / errores / omitidas | **0 / 0 / 0** |
+| Mutantes PIT | **11 eliminados de 11** |
+| Mutantes supervivientes / sin cobertura | **0 / 0** |
+| Cobertura de mutación | **100 %** |
+| Líneas cubiertas por PIT | **20 de 20 (100 %)** |
+
+Estos valores corresponden a la validación local comunicada para el commit `cffde2d`. La insignia superior mostrará por separado el estado real de GitHub Actions una vez que termine la primera ejecución del workflow.
+
+## Integración continua con GitHub Actions
+
+El workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) automatiza la misma validación principal del proyecto.
+
+**Cuándo se ejecuta**
+
+- Al abrir o actualizar un Pull Request dirigido a `main`.
+- En cada push a `main`.
+- Manualmente desde la pestaña **Actions** mediante `workflow_dispatch`.
+
+**Qué hace**
+
+1. Descarga el repositorio.
+2. Configura Eclipse Temurin JDK 17 y la caché de dependencias Maven.
+3. Ejecuta `mvn clean verify pitest:mutationCoverage`.
+4. Ejecuta las pruebas de integración PostgreSQL con Testcontainers usando Docker del runner.
+5. Publica los reportes Surefire, Failsafe, PIT y el contrato Pact como artefacto de la ejecución, con retención de 14 días.
+
+```mermaid
+flowchart TD
+    A["Pull Request hacia main o push a main"] --> B["GitHub Actions · Ubuntu"]
+    B --> C["Configurar JDK 17 y Maven"]
+    C --> D["mvn clean verify"]
+    D --> E["Surefire · unitarias, H2 y contratos"]
+    D --> F["Failsafe · PostgreSQL con Testcontainers"]
+    E --> G["PIT · mutationCoverage"]
+    F --> G
+    G --> H["Publicar reportes y contrato Pact"]
+```
+
+Los reportes descargables se encuentran en **Actions → ejecución del workflow → Artifacts**. El CI comprueba compilación, pruebas automatizadas y mutation testing; no sustituye la verificación de un proveedor Pact real ni una prueba manual de una pasarela de pagos.
+
+## Requisitos y ejecución local
+
+### Requisitos
+
+| Herramienta | Versión / uso |
+|---|---|
+| JDK | Java 17 |
+| Maven | 3.10.0 en la validación local documentada |
+| Docker | Necesario para PostgreSQL/Testcontainers del Ejercicio B |
+| IDE | VS Code o IntelliJ IDEA, opcional |
+
+Comprueba que Java y Maven usan el JDK esperado y que Docker está activo:
+
+```bash
+java -version
+javac -version
+mvn --version
+docker info
+```
+
+### Ejecutar todas las pruebas y PIT
+
+Desde la carpeta que contiene `pom.xml`:
+
+```bash
+mvn clean verify pitest:mutationCoverage
+```
+
+- `clean` elimina resultados de compilaciones anteriores.
+- `verify` ejecuta Surefire y Failsafe, incluidas las pruebas PostgreSQL con Testcontainers.
+- `pitest:mutationCoverage` ejecuta mutation testing sobre las clases del Ejercicio A.
+
+En PowerShell, para ejecutar únicamente la integración PostgreSQL:
+
+```powershell
+mvn "-Dit.test=TransactionRepositoryPostgresIT" verify
+```
+
+**Importante:** `mvn test` ejecuta las pruebas Surefire, pero no las pruebas `*IT` de Failsafe. Para comprobar también PostgreSQL se debe utilizar `verify`.
+
+### Dónde quedan los reportes
+
+| Reporte | Ruta |
+|---|---|
+| Pruebas unitarias | `target/surefire-reports/` |
+| Pruebas de integración | `target/failsafe-reports/` |
+| Informe PIT | `target/pit-reports/index.html` |
+| XML de mutation testing | `target/pit-reports/mutations.xml` |
+| Contrato Pact generado | `evidencias/ejercicio-c/contratos/PaymentTestLab-PaymentGatewayProvider.json` |
+
+Los directorios `target/` están excluidos de Git. En GitHub Actions, los reportes de cada ejecución se pueden descargar desde sus artefactos.
+
+## Detalle de los ejercicios
+
+<details>
+<summary><strong>Ejercicio A · Pruebas unitarias y PIT</strong></summary>
+
+El paquete `com.paymenttestlab.commissions` separa el contrato `CommissionRateProvider`, su implementación `TieredCommissionRateProvider` y el servicio `CommissionService`.
+
+| Tramo del monto | Tasa |
+|---|---:|
+| De 0.00 a 100.00 | 2 % |
+| Mayor a 100.00 y hasta 500.00 | 1,5 % |
+| Mayor a 500.00 | 1 % |
+
+El servicio rechaza montos nulos y negativos, acepta cero y redondea a dos decimales con `RoundingMode.HALF_UP`. Los cálculos utilizan `BigDecimal`.
+
+Las pruebas verifican los límites de cada tramo, valores inmediatamente anteriores y posteriores, redondeo, monto cero, entradas inválidas e interacciones con el proveedor simulado.
+
+**Evidencias:** [README de evidencias A](evidencias/ejercicio-a/README.md) · [Informe PIT HTML](evidencias/ejercicio-a/informe-pit/index.html) · [Mutaciones XML](evidencias/ejercicio-a/informe-pit/mutations.xml)
+
+</details>
+
+<details>
+<summary><strong>Ejercicio B · Integración H2 y PostgreSQL</strong></summary>
+
+`TransactionRepository` consulta transacciones mediante `findByOccurredAtBetweenOrderByOccurredAtAsc(start, end)`. El intervalo incluye ambas fechas y los resultados se ordenan cronológicamente.
+
+La clase `TransactionRepositoryTestSupport` contiene ocho escenarios compartidos. `TransactionRepositoryH2Test` los ejecuta con H2 en memoria; `TransactionRepositoryPostgresIT` reutiliza los mismos escenarios en un contenedor `postgres:16-alpine`.
+
+La comparación entre motores permite comprobar el comportamiento con una base embebida y, además, con PostgreSQL real. No se afirma que ambos motores sean idénticos.
+
+**Evidencias:** [README de evidencias B](evidencias/ejercicio-b/README.md) · [Diseño técnico](docs/01-DISENO-TECNICO.md) · [Plan de pruebas](docs/02-PLAN-DE-PRUEBAS.md)
+
+</details>
+
+<details>
+<summary><strong>Ejercicio C · Pact Consumer y WireMock</strong></summary>
+
+`PaymentGatewayClient` utiliza Spring `RestClient` y envía solicitudes JSON a `/payments/authorize`. La URL base se configura con `PAYMENT_GATEWAY_BASE_URL`; el valor local predeterminado es `http://localhost:8089`.
+
+| Escenario | Respuesta simulada | Resultado esperado |
+|---|---|---|
+| Aprobación | HTTP 200 · `AUTH-001` · `APPROVED` | Devuelve `PaymentAuthorizationResponse`. |
+| Rechazo | HTTP 422 · `PAYMENT_DECLINED` | Lanza `PaymentDeclinedException` conservando código y mensaje. |
+
+Pact Consumer genera un contrato compartible con las dos interacciones. WireMock ejecuta dos pruebas HTTP independientes, verificando método, ruta, Content-Type, cuerpo y respuesta.
+
+**Límite declarado:** no existe un proveedor real dentro del repositorio. Por tanto, se probó el consumidor contra el MockServer de Pact y contra WireMock, pero no se ejecutó una verificación Pact del lado proveedor.
+
+**Evidencias:** [README de evidencias C](evidencias/ejercicio-c/README.md) · [Contrato Pact JSON](evidencias/ejercicio-c/contratos/PaymentTestLab-PaymentGatewayProvider.json)
+
+</details>
+
+## Evidencias visuales
+
+Las capturas completas y su explicación están organizadas por ejercicio. Estas imágenes permiten ubicar rápidamente los resultados principales:
+
+<p align="center">
+  <a href="evidencias/ejercicio-a/03-pit-resumen.png">
+    <img src="evidencias/ejercicio-a/03-pit-resumen.png" width="31%" alt="Resumen del informe PIT"/>
+  </a>
+  <a href="evidencias/ejercicio-b/09-pruebas-postgresql.png">
+    <img src="evidencias/ejercicio-b/09-pruebas-postgresql.png" width="31%" alt="Pruebas de integración PostgreSQL"/>
+  </a>
+  <a href="evidencias/ejercicio-c/11-pact-consumer.png">
+    <img src="evidencias/ejercicio-c/11-pact-consumer.png" width="31%" alt="Prueba Pact Consumer"/>
+  </a>
+</p>
+
+| Carpeta | Contenido |
+|---|---|
+| [Ejercicio A](evidencias/ejercicio-a/) | Siete capturas, explicación y reporte PIT HTML/XML. |
+| [Ejercicio B](evidencias/ejercicio-b/) | Tres capturas y detalle de los ocho escenarios en H2 y PostgreSQL. |
+| [Ejercicio C](evidencias/ejercicio-c/) | Cinco capturas, explicación y contrato Pact JSON. |
+
+## Documentación
+
+- [Diseño técnico](docs/01-DISENO-TECNICO.md)
+- [Plan de pruebas y resultados](docs/02-PLAN-DE-PRUEBAS.md)
+- [Evidencias y entrega](docs/03-EVIDENCIAS-Y-ENTREGA.md)
+- [Registro de incidencias y resoluciones](docs/04-INCIDENCIAS-Y-RESOLUCIONES.md)
+
+## Estructura del proyecto
+
+```text
+PaymentTest-Lab/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
 ├── docs/
 │   ├── 01-DISENO-TECNICO.md
 │   ├── 02-PLAN-DE-PRUEBAS.md
 │   ├── 03-EVIDENCIAS-Y-ENTREGA.md
 │   └── 04-INCIDENCIAS-Y-RESOLUCIONES.md
-└── evidencias/
-    ├── ejercicio-a/
-    ├── ejercicio-b/
-    └── ejercicio-c/
-        ├── 11-pact-consumer.png
-        ├── 12-contrato-pact-aprobado.png
-        ├── 13-contrato-pact-rechazado.png
-        ├── 14-pruebas-wiremock.png
-        ├── 15-validacion-integral.png
-        ├── README.md
-        └── contratos/PaymentTestLab-PaymentGatewayProvider.json
+├── evidencias/
+│   ├── ejercicio-a/
+│   ├── ejercicio-b/
+│   └── ejercicio-c/
+├── src/
+│   ├── main/java/com/paymenttestlab/
+│   │   ├── commissions/
+│   │   ├── transactions/
+│   │   └── payments/
+│   └── test/java/com/paymenttestlab/
+│       ├── commissions/
+│       ├── transactions/
+│       └── payments/
+└── pom.xml
 ```
 
-## Requisitos previos
+## Limitaciones conocidas
 
-1. **JDK 17** (comprueba con `java -version`).
-2. **Apache Maven 3.10.0** (comprueba con `mvn -version`).
-3. **Docker Desktop**, con motor activo, para las pruebas de PostgreSQL/Testcontainers del Ejercicio B (`docker info`).
-4. **VS Code** con Extension Pack for Java, o IntelliJ IDEA (opcional, para editar).
-5. Conexión a internet en la primera ejecución para descargar dependencias Maven.
+- El proyecto no contiene una pasarela de pagos ni un proveedor HTTP real.
+- El contrato Pact está generado desde el consumidor; falta ejecutar la verificación del lado proveedor cuando exista ese servicio.
+- La aplicación no expone controladores REST propios. Un `404` en la ruta raíz al arrancar Spring Boot es esperado y no representa una prueba fallida.
+- PostgreSQL en las pruebas depende de Docker y Testcontainers.
+- Los reportes Maven dentro de `target/` son generados localmente o por CI y no se versionan como resultados de cada ejecución.
 
-> Docker no es necesario para ejecutar el Ejercicio A. Se requiere para las pruebas de PostgreSQL con Testcontainers del Ejercicio B.
+## Uso de herramientas de IA
 
-## Cómo abrir el proyecto
+Se utilizaron **ChatGPT** y **Codex en VS Code** como herramientas de apoyo para analizar la consigna y la rúbrica, planificar, revisar código y pruebas, diagnosticar errores, modificar archivos y preparar documentación.
 
-1. Descomprime el ZIP.
-2. En VS Code elige **Archivo > Abrir carpeta** y selecciona la carpeta que contiene `pom.xml`.
-3. Abre una terminal de VS Code en esa carpeta.
-4. Ejecuta:
+El estudiante revisó las propuestas, ejecutó y comprobó las pruebas, corrigió evidencias y tomó las decisiones finales: mantener los tres ejercicios en un proyecto Maven, ejecutar los mismos escenarios de persistencia en H2 y PostgreSQL, no realizar pagos reales y declarar que no existe un proveedor Pact para verificar. Las herramientas de IA no sustituyeron la revisión de los resultados ni la aceptación de las decisiones técnicas.
 
-```bash
-java -version
-mvn -version
-mvn clean verify
-```
+## Fuentes oficiales
 
-Los XML actuales de `mvn clean verify` registran 36 pruebas: 28 con Surefire (16 del Ejercicio A, 8 de H2, 1 de contexto Spring y 3 de C) y 8 con Failsafe en PostgreSQL, sin fallos, errores ni omisiones. En una ejecución PIT anterior documentada, `mvn clean verify pitest:mutationCoverage` terminó en BUILD SUCCESS y PIT eliminó los 11 mutantes del Ejercicio A.
-
-## Ejercicio A implementado
-
-El paquete `com.paymenttestlab.commissions` separa estas responsabilidades:
-
-- `CommissionRateProvider.rateFor(BigDecimal amount)` define el contrato para obtener la tasa. El monto debe llegar previamente validado, no nulo y no negativo.
-- `TieredCommissionRateProvider` selecciona 2 % para montos hasta 100.00, 1,5 % para montos mayores a 100.00 y hasta 500.00, y 1 % para montos mayores a 500.00. Usa `BigDecimal` y compara con `compareTo()`.
-- `CommissionService.calculateCommission(BigDecimal amount)` valida `null` y montos negativos antes de consultar una sola vez al proveedor. Acepta cero, calcula la tasa sobre el monto total y devuelve el resultado con dos decimales usando `RoundingMode.HALF_UP`.
-
-Los cálculos y límites monetarios usan `BigDecimal`; no se utiliza `double` ni `float`. `CommissionServiceTest` usa Mockito para simular solo el proveedor y probar el servicio real.
-
-Para ejecutar el Ejercicio A y el análisis de mutaciones:
-
-```bash
-mvn "-Dtest=TieredCommissionRateProviderTest,CommissionServiceTest" test
-mvn clean test
-mvn pitest:mutationCoverage
-```
-
-Resultados de la fase A: 16 ejecuciones del ejercicio aprobadas y 17 pruebas en la suite de ese estado (incluida la prueba de contexto Spring). PIT 1.25.5 generó 11 mutantes y eliminó los 11 (100 %), con 0 supervivientes y 0 sin cobertura; las clases mutadas tuvieron 20/20 líneas cubiertas (100 %). En el estado actual A+B+C, PIT volvió a eliminar los 11 mutantes. El informe PIT copiado está en [evidencias/ejercicio-a/informe-pit/index.html](evidencias/ejercicio-a/informe-pit/index.html), con el detalle en [mutations.xml](evidencias/ejercicio-a/informe-pit/mutations.xml).
-
-Consulta las [evidencias del Ejercicio A](evidencias/ejercicio-a/README.md), que enumeran las siete capturas existentes y explican qué demuestra cada una y sus límites.
-
-## Ejercicio B implementado
-
-`Transaction` mapea la tabla `transactions`, con `Long id` autogenerado, `LocalDateTime occurredAt` y `BigDecimal amount` con precisión 19 y escala 2. `TransactionRepository` extiende `JpaRepository<Transaction, Long>` y ofrece `findByOccurredAtBetweenOrderByOccurredAtAsc(start, end)`, inclusivo en ambos extremos y ordenado cronológicamente.
-
-`TransactionRepositoryTestSupport` define los mismos ocho escenarios para ambas bases. `TransactionRepositoryH2Test` los ejecuta con `@DataJpaTest` y H2 en memoria; `TransactionRepositoryPostgresIT` los hereda para PostgreSQL mediante Testcontainers, con la imagen configurada `postgres:16-alpine`. La prueba usa la URL, el usuario y la contraseña entregados por el contenedor, y Failsafe la ejecuta durante `verify`.
-
-En PowerShell, se pueden repetir estas validaciones:
-
-```powershell
-mvn -Dtest=TransactionRepositoryH2Test test
-docker info
-mvn "-Dit.test=TransactionRepositoryPostgresIT" verify
-mvn clean verify
-```
-
-En la validación del estado A+B (antes de C), H2 y PostgreSQL aprobaron 8 pruebas cada uno; `mvn clean verify` aprobó 33 pruebas (25 Surefire y 8 Failsafe). Los reportes de esa ejecución no registran el parche exacto de PostgreSQL. El [README de evidencias B](evidencias/ejercicio-b/README.md) conserva los escenarios, resultados y capturas de esa fase.
-
-## Ejercicio C implementado
-
-`PaymentGatewayClient` usa Spring `RestClient` con la URL `payment.gateway.base-url`, configurable mediante `PAYMENT_GATEWAY_BASE_URL` (por defecto `http://localhost:8089`). Envía JSON a `/payments/authorize`, convierte HTTP 200 en `PaymentAuthorizationResponse` y transforma HTTP 422 en `PaymentDeclinedException`, conservando código y mensaje. Los demás errores HTTP mantienen el manejo predeterminado de `RestClient`. No hay reintentos ni llamadas a proveedores reales.
-
-`PaymentGatewayClientPactTest` verifica con el cliente real dos interacciones de consumidor bajo Pact V3: aprobación y rechazo. El contrato se genera automáticamente en [evidencias/ejercicio-c/contratos/PaymentTestLab-PaymentGatewayProvider.json](evidencias/ejercicio-c/contratos/PaymentTestLab-PaymentGatewayProvider.json). `PaymentGatewayClientWireMockTest` ejecuta dos pruebas independientes con un puerto dinámico para revisar la petición, el Content-Type, el JSON y las respuestas. Pact conserva el contrato compartible; WireMock simula las respuestas locales de estas pruebas. No se ejecutó verificación de proveedor porque el proyecto no incluye uno.
-
-Resultados comprobados en los XML actuales: las pruebas específicas de C aprobaron 3/3; Surefire registró 28 pruebas y Failsafe 8, para 36 en `mvn clean verify`, todas sin fallos, errores u omisiones. En una ejecución PIT anterior documentada, `mvn clean verify pitest:mutationCoverage` terminó en BUILD SUCCESS y PIT eliminó 11/11 mutantes en las clases del Ejercicio A. Las cinco imágenes C están guardadas y descritas en [evidencias del Ejercicio C](evidencias/ejercicio-c/README.md): la 11 muestra Pact Consumer con 1 prueba aprobada, la 12/13 muestran las interacciones del contrato, la 14 las dos pruebas WireMock y la 15 `mvn clean verify` con Failsafe aprobado. La captura 15 muestra el resumen Failsafe de 8 pruebas y `BUILD SUCCESS`, pero no el conteo Surefire; los XML acreditan el total de 36.
-
-Para arrancar la aplicación Spring (todavía no hay una API REST propia):
-
-```bash
-mvn spring-boot:run
-```
-
-La ruta `/` responderá 404, porque todavía no se han agregado controladores. Eso es normal y no indica un error de ejecución.
-
-## Validación integral A+B+C
-
-```bash
-# Unitarias + integración (H2, PostgreSQL en Docker) + contratos HTTP
-mvn clean verify
-
-# Reproducción completa de pruebas Y generación del informe PIT
-mvn clean verify pitest:mutationCoverage
-```
-
-`mvn clean verify` y `mvn clean verify pitest:mutationCoverage` pasaron para el estado A+B+C. PostgreSQL requiere Docker en funcionamiento. El comando `mvn test` ejecuta las pruebas Surefire, pero no la integración `*IT` de PostgreSQL, que corre durante `verify`.
-
-Al finalizar, el informe PIT se generará normalmente en `target/pit-reports/index.html` y las salidas de Surefire/Failsafe en `target/surefire-reports/` y `target/failsafe-reports/`.
-
-## Decisiones de diseño
-
-Consulta [docs/01-DISENO-TECNICO.md](docs/01-DISENO-TECNICO.md), [docs/02-PLAN-DE-PRUEBAS.md](docs/02-PLAN-DE-PRUEBAS.md) y [docs/03-EVIDENCIAS-Y-ENTREGA.md](docs/03-EVIDENCIAS-Y-ENTREGA.md).
-
-## Declaración del uso de IA
-
-Se utilizaron **ChatGPT** y **Codex en VS Code** como herramientas de apoyo:
-
-- **ChatGPT:** análisis de la consigna y la rúbrica, planificación, discusión de decisiones técnicas, revisión de código y pruebas, diagnóstico de errores y preparación de documentación.
-- **Codex:** inspección y modificación del repositorio, apoyo a la implementación de clases y pruebas, ejecución de comandos Maven y Git, y revisión de resultados y evidencias.
-
-**Criterio propio del estudiante:** las propuestas se revisaron antes de incorporarlas. Se decidió mantener los tres ejercicios como módulos de un único proyecto Maven, ejecutar la misma batería de ocho escenarios de persistencia en H2 y PostgreSQL, evitar llamadas a pasarelas de pago reales y declarar expresamente que no existe un proveedor Pact para verificar. El estudiante ejecutó y revisó las pruebas, comprobó las capturas y corrigió las evidencias 11 y 15 cuando la auditoría detectó que no correspondían con su descripción. La aceptación de resultados y las decisiones finales de alcance se hicieron tras revisar el comportamiento y las evidencias, no por aceptar automáticamente una respuesta de IA.
-
-Los resultados indicados corresponden a ejecuciones observadas. No se realizó una verificación real del proveedor del contrato Pact porque el proyecto no contiene un servicio proveedor.
-
-## Registro de incidencias y soluciones
-
-Las incidencias de entorno, comandos y evidencias encontradas durante el desarrollo están documentadas en [docs/04-INCIDENCIAS-Y-RESOLUCIONES.md](docs/04-INCIDENCIAS-Y-RESOLUCIONES.md).
-
-## Fuentes oficiales de consulta
-
-- Spring Boot: https://docs.spring.io/spring-boot/3.5/reference/
-- Testcontainers con Spring Boot: https://docs.spring.io/spring-boot/3.5/reference/testing/testcontainers.html
-- JUnit 5: https://junit.org/junit5/docs/current/user-guide/
-- Mockito: https://site.mockito.org/
-- PIT: https://pitest.org/quickstart/maven/
-- PIT JUnit5: https://github.com/pitest/pitest-junit5-plugin
-- Pact JVM: https://docs.pact.io/implementation_guides/jvm/consumer/junit5
-- WireMock: https://wiremock.org/docs/download-and-installation/
+- [Spring Boot 3.5](https://docs.spring.io/spring-boot/3.5/reference/)
+- [Spring Boot · Testcontainers](https://docs.spring.io/spring-boot/3.5/reference/testing/testcontainers.html)
+- [JUnit 5](https://junit.org/junit5/docs/current/user-guide/)
+- [Mockito](https://site.mockito.org/)
+- [PIT · Maven Quickstart](https://pitest.org/quickstart/maven/)
+- [PIT JUnit 5 Plugin](https://github.com/pitest/pitest-junit5-plugin)
+- [Pact JVM · Consumer JUnit 5](https://docs.pact.io/implementation_guides/jvm/consumer/junit5)
+- [WireMock](https://wiremock.org/docs/)
