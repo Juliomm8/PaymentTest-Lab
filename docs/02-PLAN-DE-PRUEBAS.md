@@ -1,8 +1,8 @@
 # Plan de pruebas y cobertura de la rúbrica
 
-**No hay pruebas funcionales A/B/C implementadas todavía.** Esta matriz define qué probar y qué evidencia guardar al terminar cada fase.
+**El Ejercicio A está implementado y verificado; B y C siguen pendientes.** Esta matriz registra los casos ejecutados para A y conserva lo planificado para las fases restantes.
 
-## A — Pruebas unitarias y mutation testing (3,5 puntos)
+## A — Pruebas unitarias y mutation testing (3,5 puntos, implementado)
 
 **Tramo 1 / borde 100,00 USD:** `99.99`, `100.00`, `100.01`.
 **Tramo 2 / borde 500,00 USD:** `499.99`, `500.00`, `500.01`.
@@ -10,9 +10,13 @@
 **Valores inválidos:** `-0.01`, `null`.
 **Redondeo:** `0.24 × 2% = 0.0048 => 0.00`; `0.25 × 2% = 0.005 => 0.01` (HALF_UP).
 
-Para cada caso, verificar la comisión exacta con `BigDecimal.compareTo()` / `isEqualByComparingTo`, no números en punto flotante. Separar **Arrange, Act, Assert** y asignar nombres en español que describan comportamiento. Ejecutar PIT; anotar mutantes supervivientes; crear nuevas pruebas hasta poder justificar los cambios.
+Las pruebas de `TieredCommissionRateProvider` verifican la tasa seleccionada para cada monto con `BigDecimal.compareTo()`. Las pruebas de `CommissionService` verifican el cálculo final de la comisión también con `BigDecimal.compareTo()`, sin números en punto flotante. Separar **Arrange, Act, Assert**, usar nombres en español que describan el comportamiento y ejecutar PIT para analizar y justificar cualquier mutante superviviente.
 
-**Evidencia:** salida JUnit, captura del reporte HTML de PIT, breve análisis de mutantes iniciales y pruebas nuevas.
+**Pruebas implementadas:** `TieredCommissionRateProviderTest` verifica los ocho montos de la tabla de tramos. `CommissionServiceTest` verifica 50.00, 200.00 y 600.00; los dos casos de redondeo HALF_UP; monto cero; rechazo de -0.01 y `null`; además verifica la llamada única al proveedor y que no se le consulte para montos inválidos.
+
+**Resultado observado:** `mvn clean test` aprobó las 17 pruebas del proyecto (16 ejecuciones del Ejercicio A y 1 de contexto Spring). `mvn pitest:mutationCoverage` generó 11 mutantes y eliminó los 11 (100 %); hubo 0 supervivientes, 0 sin cobertura y 0 equivalentes. La cobertura de líneas de las clases mutadas fue 20/20 (100 %). Mutó `TieredCommissionRateProvider.rateFor` y `CommissionService.calculateCommission`: 3 mutantes de límites condicionales, 4 de retorno nulo y 4 de negación condicional; todos fueron eliminados por las pruebas de tramos, validación y cálculo.
+
+El informe HTML incluido está en `evidencias/ejercicio-a/informe-pit/index.html` y el XML en `evidencias/ejercicio-a/informe-pit/mutations.xml`. Las siete capturas existentes están enumeradas en `evidencias/ejercicio-a/README.md`: `02-pruebas-mockito.png` muestra `@Mock`, la inyección en el servicio real y ocho pruebas aprobadas, sin mostrar llamadas a `verify`; `05-pruebas-limites.png` permite leer los ocho montos parametrizados y el resultado de ocho pruebas aprobadas.
 
 ## B — Integración con BD (3 puntos)
 

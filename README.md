@@ -1,14 +1,14 @@
 # PaymentTest Lab — Estrategia de Pruebas (UDLA)
 
-> **Estado actual: fase 1 — diseño técnico y estructura inicial.**
-> Las funcionalidades de los ejercicios A, B y C **aún no están implementadas**.
-> En esta fase se entrega una base preparada para desarrollarlas y verificarlas.
+> **Estado actual: fase 2 — Ejercicio A implementado y verificado.**
+> Los ejercicios B y C **aún no están implementados**.
+> La base mantiene los tres ejercicios separados para desarrollarlos y verificarlos por etapas.
 
 ## Objetivo
 
 Reunir en un único proyecto Java tres ejercicios independientes:
 
-- **A / Comisiones:** `CommissionService` con tramos, bordes, redondeo y montos inválidos. JUnit 5, Mockito y PIT.
+- **A / Comisiones:** implementado con tasas por tramos, validación monetaria, redondeo y pruebas JUnit 5/Mockito/PIT.
 - **B / Transacciones:** `TransactionRepository`, consultas de fechas con `@DataJpaTest` en H2 y la misma batería en PostgreSQL con Testcontainers.
 - **C / Contratos:** consumidor HTTP de `POST /payments/authorize`, contrato Pact (éxito + error), dos simulaciones WireMock y explicación de cómo verificaría el proveedor.
 
@@ -22,12 +22,17 @@ PaymentTest-Lab-Fase1/
 │   │   ├── java/com/paymenttestlab/
 │   │   │   ├── PaymentTestLabApplication.java
 │   │   │   ├── commissions/
+│   │   │   │   ├── CommissionRateProvider.java
+│   │   │   │   ├── TieredCommissionRateProvider.java
+│   │   │   │   └── CommissionService.java
 │   │   │   ├── transactions/
 │   │   │   └── payments/
 │   │   └── resources/application.yml
 │   └── test/java/com/paymenttestlab/
 │       ├── PaymentTestLabApplicationTest.java
 │       ├── commissions/
+│       │   ├── TieredCommissionRateProviderTest.java
+│       │   └── CommissionServiceTest.java
 │       ├── transactions/
 │       └── payments/
 ├── docs/
@@ -40,12 +45,12 @@ PaymentTest-Lab-Fase1/
 ## Requisitos previos
 
 1. **JDK 17** (comprueba con `java -version`).
-2. **Apache Maven 3.10.0** (versión validada en fase 1; comprueba con `mvn -version`).
-3. **Docker Desktop**, con motor activo, para las pruebas de PostgreSQL/Testcontainers que se agregaran en la fase 3 (`docker info`).
+2. **Apache Maven 3.10.0** (comprueba con `mvn -version`).
+3. **Docker Desktop**, con motor activo, para las pruebas de PostgreSQL/Testcontainers del Ejercicio B (`docker info`).
 4. **VS Code** con Extension Pack for Java, o IntelliJ IDEA (opcional, para editar).
 5. Conexion a internet en la primera ejecución para descargar dependencias Maven.
 
-> Docker NO es necesario para la primera prueba de arranque de Spring en la fase 1 ni para el ejercicio A.
+> Docker no es necesario para ejecutar el Ejercicio A. Se requiere para las pruebas de PostgreSQL con Testcontainers del Ejercicio B.
 
 ## Cómo abrir el proyecto
 
@@ -60,9 +65,31 @@ mvn -version
 mvn clean test
 ```
 
-En la validación de fase 1, `mvn clean test` ejecutó solamente `PaymentTestLabApplicationTest`: 1 prueba aprobada, sin fallos ni errores. Este resultado valida el arranque del contexto Spring; no sustituye las pruebas funcionales A/B/C ni constituye una captura de evidencia.
+En la validación registrada, `mvn clean test` ejecutó 17 pruebas: 0 fallos, 0 errores y 0 omitidas. Incluye 16 ejecuciones del Ejercicio A y 1 prueba de arranque del contexto Spring.
 
-Para arrancar la base de Spring (NO hay API propia en fase 1):
+## Ejercicio A implementado
+
+El paquete `com.paymenttestlab.commissions` separa estas responsabilidades:
+
+- `CommissionRateProvider.rateFor(BigDecimal amount)` define el contrato para obtener la tasa. El monto debe llegar previamente validado, no nulo y no negativo.
+- `TieredCommissionRateProvider` selecciona 2 % para montos hasta 100.00, 1,5 % para montos mayores a 100.00 y hasta 500.00, y 1 % para montos mayores a 500.00. Usa `BigDecimal` y compara con `compareTo()`.
+- `CommissionService.calculateCommission(BigDecimal amount)` valida `null` y montos negativos antes de consultar una sola vez al proveedor. Acepta cero, calcula la tasa sobre el monto total y devuelve el resultado con dos decimales usando `RoundingMode.HALF_UP`.
+
+Los cálculos y límites monetarios usan `BigDecimal`; no se utiliza `double` ni `float`. `CommissionServiceTest` usa Mockito para simular solo el proveedor y probar el servicio real.
+
+Para ejecutar el Ejercicio A y el análisis de mutaciones:
+
+```bash
+mvn "-Dtest=TieredCommissionRateProviderTest,CommissionServiceTest" test
+mvn clean test
+mvn pitest:mutationCoverage
+```
+
+Resultados registrados: 16 ejecuciones del Ejercicio A aprobadas; la suite completa tuvo 17 pruebas aprobadas. PIT 1.25.5 generó 11 mutantes y eliminó los 11 (100 %), con 0 supervivientes y 0 sin cobertura; las clases mutadas tuvieron 20/20 líneas cubiertas (100 %). El informe PIT incluido en el repositorio está en [evidencias/ejercicio-a/informe-pit/index.html](evidencias/ejercicio-a/informe-pit/index.html), con el detalle en [mutations.xml](evidencias/ejercicio-a/informe-pit/mutations.xml).
+
+Consulta las [evidencias del Ejercicio A](evidencias/ejercicio-a/README.md), que enumeran las siete capturas existentes y explican qué demuestra cada una y sus límites.
+
+Para arrancar la aplicación Spring (todavía no hay una API REST propia):
 
 ```bash
 mvn spring-boot:run
@@ -70,7 +97,7 @@ mvn spring-boot:run
 
 La ruta `/` responderá 404, porque todavía no se han agregado controladores. Eso es normal y no indica un error de ejecución.
 
-## Comandos que usaremos cuando los tres ejercicios estén terminados
+## Verificación integral cuando B y C estén terminados
 
 ```bash
 # Unitarias + integración (H2, PostgreSQL en Docker) + contratos HTTP
@@ -88,9 +115,9 @@ Al finalizar, el informe PIT se generará normalmente en `target/pit-reports/ind
 
 Consulta [docs/01-DISENO-TECNICO.md](docs/01-DISENO-TECNICO.md), [docs/02-PLAN-DE-PRUEBAS.md](docs/02-PLAN-DE-PRUEBAS.md) y [docs/03-EVIDENCIAS-Y-ENTREGA.md](docs/03-EVIDENCIAS-Y-ENTREGA.md).
 
-## Declaración del uso de IA (estado inicial)
+## Declaración del uso de IA
 
-Se utilizó ChatGPT para analizar la consigna y rúbrica, proponer la organización de un proyecto único y preparar esta estructura y borrador de configuración. La selección final de reglas de negocio, los cambios introducidos por el estudiante y las pruebas realmente ejecutadas se documentarán en el README final. **No se declaran pruebas aprobadas sin haberlas ejecutado y observado.**
+Se utilizó ChatGPT para analizar la consigna y rúbrica, preparar la estructura y apoyar la implementación y las pruebas del Ejercicio A. Las reglas implementadas son las documentadas para la actividad. Los resultados indicados corresponden a ejecuciones observadas; los ejercicios B y C y sus resultados siguen pendientes.
 
 ## Fuentes oficiales de consulta
 
