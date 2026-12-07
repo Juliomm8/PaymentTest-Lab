@@ -22,16 +22,12 @@
   const nextButton = document.querySelector("[data-viewer-next]");
   const menuToggle = document.querySelector(".menu-toggle");
   const mainNav = document.querySelector("#primary-nav");
-  const readingProgress = document.querySelector("#reading-progress");
-  const readingProgressFill = readingProgress?.querySelector("span");
   const backToTop = document.querySelector(".back-to-top");
   const copyStatus = document.querySelector("#copy-status");
   let currentIndex = 0;
   let lastTrigger = null;
   let activeFilter = "all";
   let copyStatusTimer;
-  let maxScroll = 0;
-  let scrollMetricsScheduled = false;
 
   const visibleItems = () => evidenceButtons.filter((button) => !button.closest(".evidence-item").hidden);
 
@@ -193,30 +189,14 @@
       });
     }, { rootMargin: "-18% 0px -68% 0px", threshold: [0, .15, .35, .6] });
     sections.forEach((section) => sectionObserver.observe(section));
+    const hero = document.querySelector("#inicio");
+    if (backToTop && hero && "IntersectionObserver" in window) {
+      const backToTopObserver = new IntersectionObserver(([entry]) => {
+        backToTop.hidden = entry.isIntersecting;
+      }, { threshold: 0 });
+      backToTopObserver.observe(hero);
+    }
   }
-
-  function updateScrollUI() {
-    const scrollY = window.scrollY;
-    const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0;
-    const percent = Math.round(ratio * 100);
-    readingProgressFill?.style.setProperty("transform", "scaleX(" + ratio + ")");
-    readingProgress?.setAttribute("aria-valuenow", String(percent));
-    const shouldHideBackToTop = scrollY < 500;
-    if (backToTop && backToTop.hidden !== shouldHideBackToTop) backToTop.hidden = shouldHideBackToTop;
-  }
-  function scheduleScrollMetrics() {
-    if (scrollMetricsScheduled) return;
-    scrollMetricsScheduled = true;
-    window.requestAnimationFrame(() => {
-      maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-      scrollMetricsScheduled = false;
-      updateScrollUI();
-    });
-  }
-  window.addEventListener("scroll", updateScrollUI, { passive: true });
-  window.addEventListener("resize", scheduleScrollMetrics);
-  window.addEventListener("load", scheduleScrollMetrics, { once: true });
-  updateScrollUI();
   applyGallery();
 
   async function copyText(text) {
