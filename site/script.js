@@ -30,6 +30,8 @@
   let lastTrigger = null;
   let activeFilter = "all";
   let copyStatusTimer;
+  let maxScroll = 0;
+  let scrollMetricsScheduled = false;
 
   const visibleItems = () => evidenceButtons.filter((button) => !button.closest(".evidence-item").hidden);
 
@@ -73,6 +75,7 @@
     }
     if (galleryEmpty) galleryEmpty.hidden = visibleCount !== 0;
     if (searchClear) searchClear.hidden = query.length === 0;
+    scheduleScrollMetrics();
   }
 
   function updateViewer(button) {
@@ -193,15 +196,25 @@
   }
 
   function updateScrollUI() {
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
     const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
     const percent = Math.round(ratio * 100);
-    readingProgressFill?.style.setProperty("width", percent + "%");
+    readingProgressFill?.style.setProperty("transform", "scaleX(" + ratio + ")");
     readingProgress?.setAttribute("aria-valuenow", String(percent));
-    if (backToTop) backToTop.hidden = window.scrollY < 500;
+    const shouldHideBackToTop = window.scrollY < 500;
+    if (backToTop && backToTop.hidden !== shouldHideBackToTop) backToTop.hidden = shouldHideBackToTop;
+  }
+  function scheduleScrollMetrics() {
+    if (scrollMetricsScheduled) return;
+    scrollMetricsScheduled = true;
+    window.requestAnimationFrame(() => {
+      maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      scrollMetricsScheduled = false;
+      updateScrollUI();
+    });
   }
   window.addEventListener("scroll", updateScrollUI, { passive: true });
-  window.addEventListener("resize", updateScrollUI);
+  window.addEventListener("resize", scheduleScrollMetrics);
+  window.addEventListener("load", scheduleScrollMetrics, { once: true });
   updateScrollUI();
   applyGallery();
 
