@@ -34,7 +34,7 @@ La propiedad `-Dit.test` se pasa entre comillas en PowerShell para que Maven rec
 
 ## Capturas disponibles
 
-- [`08-pruebas-h2.png`](08-pruebas-h2.png): muestra la ejecución de `TransactionRepositoryH2Test`, el SQL generado por Hibernate y ocho pruebas aprobadas. La captura no identifica explícitamente el nombre ni la versión del motor.
+- [`08-pruebas-h2.png`](08-pruebas-h2.png): muestra el comando `TransactionRepositoryH2Test`, SQL generado por Hibernate y ocho pruebas aprobadas. La pestaña del editor de VS Code conserva abierta la captura 05 de A, así que el contexto del IDE es mixto; el XML Surefire es la referencia del resultado H2.
 - [`09-pruebas-postgresql.png`](09-pruebas-postgresql.png): muestra la ejecución de `TransactionRepositoryPostgresIT`, ocho pruebas aprobadas y `BUILD SUCCESS` de Failsafe. No muestra el inicio del contenedor ni la versión exacta del servidor.
 - [`10-configuracion-testcontainers.png`](10-configuracion-testcontainers.png): muestra `@DataJpaTest`, `@Testcontainers`, `@Container`, `PostgreSQLContainer`, la imagen configurada `postgres:16-alpine` y `@DynamicPropertySource` con las propiedades JDBC del contenedor.
 
@@ -42,7 +42,7 @@ Las capturas de ejecución demuestran sus resultados visibles; la de configuraci
 
 ## Resultados observados
 
-- H2: el XML de Surefire para `TransactionRepositoryH2Test` registra 8 pruebas, 0 fallos, 0 errores y 0 omitidas.
+- H2: el XML de Surefire para <code>TransactionRepositoryH2Test</code> registra 8 pruebas, 0 fallos, 0 errores y 0 omitidas. La captura 08 coincide en el comando y el resumen, aunque su pestaña de editor corresponde a A; el XML permite verificar el resultado por motor.
 - Docker: `docker info` terminó correctamente; Docker Desktop Server 29.6.1 estaba disponible.
 - PostgreSQL: el XML de Failsafe para `TransactionRepositoryPostgresIT` registra 8 pruebas, 0 fallos, 0 errores y 0 omitidas. La etiqueta configurada es `postgres:16-alpine`; el XML no registra el parche exacto del servidor utilizado.
 - Validación completa: los cinco XML de Surefire/Failsafe registran 33 pruebas, 0 fallos, 0 errores y 0 omitidas: 16 del Ejercicio A, 8 de H2, 1 de contexto Spring y 8 de PostgreSQL.

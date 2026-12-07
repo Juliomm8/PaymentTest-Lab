@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b2237">
+  <meta name="description" content="Portfolio académico de PaymentTest Lab: pruebas unitarias, integración de bases de datos y contratos HTTP con resultados reproducibles.">
+  <title>PaymentTest Lab · Estrategia de pruebas</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio">
+        <span class="brand-mark" aria-hidden="true">PT</span>
+        <span class="brand-name">PaymentTest <span>Lab</span><small>QUALITY ENGINEERING · 2026</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="primary-nav">
+        <span class="menu-toggle-icon" aria-hidden="true"><i></i><i></i><i></i></span><span class="menu-toggle-label">Menú</span>
+      </button>
+      <nav class="main-nav" id="primary-nav" aria-label="Navegación principal">
+        <a href="#resultados">Resultados</a>
+        <a href="#ejercicios">Ejercicios</a>
+        <a href="#evidencias">Evidencias</a>
+        <a href="#pit">PIT</a>
+        <a href="#ci">CI</a>
+        <a href="#documentacion">Docs</a>
+        <a href="#reproducir">Reproducir</a>
+        <a class="nav-repo" href="https://github.com/Juliomm8/PaymentTest-Lab" target="_blank" rel="noreferrer">Repositorio <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot"></span> FASE 3 · EJERCICIOS A, B Y C IMPLEMENTADOS</p>
+          <h1 id="hero-title">Probar bien también es <em>diseñar</em>.</h1>
+          <p class="hero-lede">PaymentTest Lab explora tres estrategias de prueba sobre un mismo proyecto Java: reglas monetarias, persistencia en distintos motores y contratos HTTP.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#evidencias">Explorar evidencias <span aria-hidden="true">↓</span></a>
+            <a class="button button-quiet" href="https://github.com/Juliomm8/PaymentTest-Lab" target="_blank" rel="noreferrer">Ver repositorio <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-tags" aria-label="Tecnologías principales">
+            <span>Pruebas unitarias</span><span>Integración de datos</span><span>Contratos HTTP</span><span>Java 17 · Spring Boot</span>
+          </div>
+        </div>
+
+        <aside class="run-card" aria-labelledby="run-card-title">
+          <div class="run-card-top">
+            <div>
+              <span class="tiny-label">EJECUCIÓN LOCAL REGISTRADA</span>
+              <h2 id="run-card-title">Validación integral</h2>
+            </div>
+            <span class="run-status"><span class="status-dot"></span> BUILD SUCCESS</span>
+          </div>
+          <div class="terminal-window" aria-label="Comando Maven y resumen histórico">
+            <div class="terminal-chrome" aria-hidden="true"><i></i><i></i><i></i><span>paymenttest-lab · powershell</span></div>
+            <pre><code><span aria-hidden="true">PS&gt;</span> mvn clean verify pitest:mutationCoverage
+<span class="terminal-success">BUILD SUCCESS</span></code></pre>
+          </div>
+          <div class="run-metrics">
+            <div><strong>36</strong><span>pruebas aprobadas</span></div>
+            <div><strong>0</strong><span>fallos · errores · omitidas</span></div>
+          </div>
+          <div class="run-card-foot">
+            <span>Surefire 28</span><span>Failsafe 8</span><span>PostgreSQL · Testcontainers</span>
+          </div>
+          <p class="run-note">Registro histórico local. PIT analiza solo las dos clases de comisiones del Ejercicio A; el badge inferior consulta el CI remoto por separado.</p>
+          <div class="run-ci"><span>CI remoto · main</span><a href="https://github.com/Juliomm8/PaymentTest-Lab/actions" target="_blank" rel="noreferrer"><img src="https://github.com/Juliomm8/PaymentTest-Lab/actions/workflows/ci.yml/badge.svg?branch=main" alt="Estado del workflow CI en main"><span>Ver ejecuciones ↗</span></a></div>
+        </aside>
+      </div>
+      <div class="hero-bottom-rule" aria-hidden="true"></div>
+    </section>
+
+    <section class="results-section section-pad" id="resultados" aria-labelledby="results-title">
+      <div class="container">
+        <div class="section-heading heading-inline">
+          <div>
+            <p class="eyebrow eyebrow-dark">01 / RESULTADOS MEDIDOS</p>
+            <h2 id="results-title">Una señal clara de calidad.</h2>
+          </div>
+          <p>Las cifras provienen de reportes Surefire, Failsafe y PIT; no representan cobertura global del proyecto.</p>
+        </div>
+        <div class="metrics-grid">
+          <article class="metric-card metric-primary">
+            <span class="metric-index">01</span>
+            <strong>36</strong>
+            <h3>pruebas aprobadas</h3>
+            <p>28 ejecutadas por Surefire y 8 integraciones PostgreSQL por Failsafe.</p>
+          </article>
+          <article class="metric-card">
+            <span class="metric-index">02</span>
+            <strong>00</strong>
+            <h3>fallos · errores · omitidas</h3>
+            <p>Los reportes XML de la validación integral registraron cero en las tres categorías.</p>
+          </article>
+          <article class="metric-card">
+            <span class="metric-index">03</span>
+            <strong>11<span class="metric-denom">/11</span></strong>
+            <h3>mutantes eliminados</h3>
+            <p>PIT no registró supervivientes ni mutantes sin cobertura en las clases analizadas.</p>
+          </article>
+          <article class="metric-card">
+            <span class="metric-index">04</span>
+            <strong>20<span class="metric-denom">/20</span></strong>
+            <h3>líneas cubiertas por PIT</h3>
+            <p>100 % de línea en CommissionService y TieredCommissionRateProvider, no en todo el laboratorio.</p>
+          </article>
+        </div>
+        <div class="ci-strip">
+          <div class="ci-copy">
+            <span class="ci-symbol" aria-hidden="true">CI</span>
+            <p><strong>Integración continua</strong><br><span>GitHub Actions valida el repositorio; el estado vigente se consulta en el historial remoto.</span></p>
+          </div>
+          <a class="ci-badge" href="https://github.com/Juliomm8/PaymentTest-Lab/actions/workflows/ci.yml" target="_blank" rel="noreferrer">
+            <span>Historial CI completo <span aria-hidden="true">↗</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="exercises-section section-pad" id="ejercicios" aria-labelledby="exercises-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow eyebrow-dark">02 / TRES ÁNGULOS DE PRUEBA</p>
+          <h2 id="exercises-title">Del cálculo aislado al contrato HTTP.</h2>
+          <p class="section-intro">Cada ejercicio delimita una responsabilidad y utiliza el nivel de prueba apropiado para comprobarla.</p>
+        </div>
+
+        <div class="exercise-grid">
+          <article class="exercise-card exercise-a">
+            <div class="exercise-card-head"><span class="exercise-number">A</span><span class="exercise-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4h6M8 7h8M7 4H5v17h14V4h-2M8 12l2 2 5-5M8 17h8"/></svg></span><span class="exercise-kind">UNIT TESTING</span></div>
+            <h3>Reglas de comisión</h3>
+            <p>Un servicio calcula la comisión total con tasas por tramo, validaciones explícitas y precisión monetaria.</p>
+            <div class="exercise-flow" aria-label="Flujo de prueba del ejercicio A"><span>JUnit 5</span><b>→</b><span>Mockito</span><b>→</b><span>PIT</span></div>
+            <ul class="compact-list">
+              <li>BigDecimal y HALF_UP</li>
+              <li>Límites, redondeo y entradas inválidas</li>
+              <li>11 de 11 mutantes eliminados</li>
+            </ul>
+            <a class="text-link" href="https://github.com/Juliomm8/PaymentTest-Lab/blob/feature/github-pages-showcase/evidencias/ejercicio-a/README.md" target="_blank" rel="noreferrer">Evidencias A <span aria-hidden="true">↗</span></a>
+          </article>
+
+          <article class="exercise-card exercise-b">
+            <div class="exercise-card-head"><span class="exercise-number">B</span><span class="exercise-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span class="exercise-kind">INTEGRATION TESTING</span></div>
+            <h3>Consultas de transacciones</h3>
+            <p>La misma batería de ocho escenarios valida intervalos inclusivos y orden cronológico en dos motores.</p>
+            <div class="exercise-flow" aria-label="Flujo de prueba del ejercicio B"><span>@DataJpaTest</span><b>→</b><span>H2</span><b>+</b><span>PostgreSQL</span></div>
+            <ul class="compact-list">
+              <li>H2 en memoria para ciclos rápidos</li>
+              <li>PostgreSQL real con Testcontainers</li>
+              <li>Failsafe ejecuta la clase *IT</li>
+            </ul>
+            <a class="text-link" href="https://github.com/Juliomm8/PaymentTest-Lab/blob/feature/github-pages-showcase/evidencias/ejercicio-b/README.md" target="_blank" rel="noreferrer">Evidencias B <span aria-hidden="true">↗</span></a>
+            <p class="evidence-caveat"><strong>Lectura de la captura 08:</strong> la terminal muestra el comando de H2, SQL y ocho pruebas aprobadas; la pestaña del editor abierta pertenece a una captura de A. La imagen conserva ese contexto mixto y el README de evidencias explica su alcance.</p>
+          </article>
+
+          <article class="exercise-card exercise-c">
+            <div class="exercise-card-head"><span class="exercise-number">C</span><span class="exercise-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5 3 12l5 7M16 5l5 7-5 7M14 4l-4 16"/></svg></span><span class="exercise-kind">CONTRACT TESTING</span></div>
+            <h3>Autorización HTTP simulada</h3>
+            <p>Un cliente RestClient interpreta aprobaciones y rechazos de negocio sin conectarse a una pasarela real.</p>
+            <div class="exercise-flow" aria-label="Flujo de prueba del ejercicio C"><span>RestClient</span><b>→</b><span>Pact</span><b>+</b><span>WireMock</span></div>
+            <ul class="compact-list">
+              <li>HTTP 200: autorización aprobada</li>
+              <li>HTTP 422: excepción con código y mensaje</li>
+              <li>Contrato Consumer con dos interacciones</li>
+            </ul>
+            <a class="text-link" href="https://github.com/Juliomm8/PaymentTest-Lab/blob/feature/github-pages-showcase/evidencias/ejercicio-c/README.md" target="_blank" rel="noreferrer">Evidencias C <span aria-hidden="true">↗</span></a>
+            <p class="evidence-caveat">No hay proveedor implementado y no se ejecutó verificación Pact del lado proveedor.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery-section section-pad" id="evidencias" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="section-heading heading-inline">
+          <div>
+            <p class="eyebrow">03 / REGISTRO VISUAL</p>
+            <h2 id="gallery-title">Evidencias, sin perder el contexto.</h2>
+          </div>
+          <p>Quince capturas originales, completas y sin recortes. Filtra por ejercicio o busca por número, nombre y contenido; abre cualquier imagen para verla y navegarla.</p>
+        </div>
+        <div class="gallery-controls">
+          <div class="gallery-search">
+            <label class="sr-only" for="gallery-search">Buscar evidencia por número, título o descripción</label>
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="gallery-search" type="search" autocomplete="off" placeholder="Buscar evidencia…" aria-controls="gallery-results">
+            <button class="search-clear" type="button" data-search-clear aria-label="Limpiar búsqueda" hidden>Limpiar</button>
+          </div>
+          <div class="gallery-toolbar" role="group" aria-label="Filtrar capturas por ejercicio">
+            <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">Todas <span>15</span></button>
+            <button class="filter-button" type="button" data-filter="a" aria-pressed="false">A · Unitarias <span>7</span></button>
+            <button class="filter-button" type="button" data-filter="b" aria-pressed="false">B · Integración <span>3</span></button>
+            <button class="filter-button" type="button" data-filter="c" aria-pressed="false">C · Contratos <span>5</span></button>
+          </div>
+        </div>
+        <p class="gallery-count" id="gallery-count" role="status" aria-live="polite">15 evidencias visibles</p>
+        <div id="gallery-results">
+
+        <div class="gallery-group" data-gallery-group="a">
+          <div class="gallery-group-title"><span class="group-letter">A</span><div><h3>Pruebas unitarias y mutation testing</h3><p>JUnit 5, Mockito y reporte PIT del código de comisiones.</p></div></div>
+          <div class="gallery-grid">
+            <figure class="evidence-item" data-exercise="a">
+              <button class="evidence-open" type="button" data-full="./evidencias/ejercicio-a/01-pruebas-junit.png" data-title="01 · Ejecución JUnit del Ejercicio A" data-caption="La terminal muestra mvn clean test: 17 pruebas, cero fallos, errores u omisiones y BUILD SUCCESS. Es un resumen de aquella ejecución del Ejercicio A, no el total actual del proyecto." aria-label="Ampliar evidencia 01, pruebas JUnit">
+                <img src="./evidencias/ejercicio-a/01-pruebas-junit.png" alt="Captura de VS Code con la salida de Maven: 17 pruebas aprobadas y BUILD SUCCESS." loading="lazy" decoding="async" width="2560" height="1552">
+                <span class="image-zoom" aria-hidden="true">Ampliar ↗</span>
+              </button>
+              <figcaption><span class="evidence-id">01 / A</span><strong>Suite inicial de JUnit</strong><span>17 pruebas y BUILD SUCCESS en esa ejecución.</span></figcaption>
+            </figure>
+            <figure class="evidence-item" data-exercise="a">
+              <button class="evidence-open" type="button" data-full="./evidencias/ejercicio-a/02-pruebas-mockito.png" data-title="02 · CommissionServiceTest y Mockito" data-caption="Se ven @Mock CommissionRateProvider, la inyección del mock en el CommissionService real y ocho pruebas aprobadas. Las llamadas verify no están visibles en esta captura." aria-label="Ampliar evidencia 02, pruebas con Mockito">
+                <img src="./evidencias/ejercicio-a/02-pruebas-mockito.png" alt="Código de CommissionServiceTest con @Mock y creación del CommissionService real; terminal con ocho pruebas aprobadas." loading="lazy" decoding="async" width="2560" height="1552">
+                <span class="image-zoom" aria-hidden="true">Ampliar ↗</span>
+              </button>
+              <figcaption><span class="evidence-id">02 / A</span><strong>Servicio real con mock</strong><span>@Mock, inyección del proveedor y ocho casos aprobados; verify no aparece.</span></figcaption>
+            </figure>
+            <figure class="evidence-item" data-exercise="a">
+              <button class="evidence-open" type="button" data-full="./evidencias/ejercicio-a/03-pit-resumen.png" data-title="03 · Resumen de mutation testing" data-caption="El índice PIT muestra dos clases, 20/20 líneas, 11/11 mutaciones y 11/11 test strength. Incluye un aviso informativo de integración opcional Arcmutate-Spring." aria-label="Ampliar evidencia 03, resumen PIT">
+                <img src="./evidencias/ejercicio-a/03-pit-resumen.png" alt="Informe PIT con dos clases analizadas, 100 por ciento de líneas y 11 de 11 mutaciones." loading="lazy" decoding="async" width="2560" height="1552">
+                <span class="image-zoom" aria-hidden="true">Ampliar ↗</span>
+              </button>
+              <figcaption><span class="evidence-id">03 / A</span><strong>PIT · resumen</strong><span>100 % en el alcance mutado, con aviso opcional no bloqueante.</span></figcaption>
+            </figure>
+            <figure class="evidence-item" data-exercise="a">
+              <button class="evidence-open" type="button" data-full="./evidencias/ejercicio-a/04-pit-detalle-clases.png" data-title="04 · Desglose PIT por clase" data-caption="CommissionService: 4/4 mutantes y 9/9 líneas. TieredCommissionRateProvider: 7/7 mutantes y 11/11 líneas." aria-label="Ampliar evidencia 04, detalle PIT por clases">
+                <img src="./evidencias/ejercicio-a/04-pit-detalle-clases.png" alt="Tabla PIT que desglosa por clase las líneas y mutaciones de las dos clases de comisiones." loading="lazy" decoding="async" width="2560" height="1552">
+                <span class="image-zoom" aria-hidden="true">Ampliar ↗</span>
+              </button>
+              <figcaption><span class="evidence-id">04 / A</span><strong>PIT · detalle por clase</strong><span>Desglose de líneas y mutantes de las dos clases analizadas.</span></figcaption>
+            </figure>
+            <figure class="evidence-item" data-exercise="a">
+              <button class="evidence-open" type="button" data-full="./evidencias/ejercicio-a/05-pruebas-limites.png" data-title="05 · Límites de las tasas por tramo" data-caption="Se distinguen los ocho valores parametrizados entre los límites 100.00 y 500.00 y la salida de ocho pruebas aprobadas." aria-label="Ampliar evidencia 05, pruebas de límites">
+                <img src="./evidencias/ejercicio-a/05-pruebas-limites.png" alt="Casos parametrizados 0.00, 0.01, 99.99, 100.00, 100.01, 499.99, 500.00 y 500.01 con sus tasas; ocho pruebas aprobadas." loading="lazy" decoding="async" width="2560" height="1552">
+                <span class="image-zoom" aria-hidden="true">Ampliar ↗</span>
+              </button>
+              <figcaption><span class="evidence-id">05 / A</span><strong>Límites de los tramos</strong><span>Ocho montos y tasas; ocho pruebas aprobadas.</span></figcaption>
+            </figure>
+            <figure class="evidence-item" data-exercise="a">
+              <button class="evidence-open" type="button" data-full="./evidencias/ejercicio-a/06-pit-mutantes-commission-service.png" data-title="06 · Mutantes de CommissionService" data-caption="El reporte PIT muestra cuatro mutaciones de CommissionService como KILLED." aria-label="Ampliar evidencia 06, mutantes del servicio">
+                <img src="./evidencias/ejercicio-a/06-pit-mutantes-commission-service.png" alt="Reporte HTML PIT de CommissionService con cuatro mutantes marcados KILLED." loading="lazy" decoding="async" width="2560" height="1552">
+                <span class="image-zoom" aria-hidden="true">Ampliar ↗</span>
+              </button>
+              <figcaption><span class="evidence-id">06 / A</span><strong>Mutantes · CommissionService</strong><span>Cuatro de cuatro mutantes eliminados por las pruebas.</span></figcaption>
+            </figure>
+            <figure class="evidence-item" data-exercise="a">
+              <button class="evidence-open" type="button" data-full="./evidencias/ejercicio-a/07-pit-mutantes-rate-provider.png" data-title="07 · Mutantes de TieredCommissionRateProvider" data-caption="El reporte PIT muestra siete mutaciones de TieredCommissionRateProvider como KILLED." aria-label="Ampliar evidencia 07, mutantes del proveedor de tasas">
+                <img src="./evidencias/ejercicio-a/07-pit-mutantes-rate-provider.png" alt="Reporte HTML PIT de TieredCommissionRateProvider con siete mutantes marcados KILLED." loading="lazy" decoding="async" width="2560" height="1552">
+                <span class="image-zoom" aria-hidden="true">Ampliar ↗</span>
+              </button>
+              <figcaption><span class="evidence-id">07 / A</span><strong>Mutantes · proveedor de tasas</strong><span>Siete de siete mutantes eliminados por las pruebas.</span></figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="gallery-group" data-gallery-group="b">
+          <div class="gallery-group-title"><span class="group-letter">B</span><div><h3>Integración con H2 y PostgreSQL</h3><p>Consultas JPA, registros de ejecución y configuración de Testcontainers.</p></div></div>
+          <div class="gallery-grid">
+            <figure class="evidence-item" data-exercise="b">
+              <button class="evidence-open" type="button" data-full="./evidencias/ejercicio-b/08-pruebas-h2.png" data-title="08 · Pruebas de repositorio con H2" data-caption="La terminal visible ejecuta TransactionRepositoryH2Test, muestra SQL de Hibernate y registra ocho pruebas aprobadas. El editor de VS Code conserva abierta una captura anterior del Ejercicio A; por ese contexto mixto, consulta también el XML de Surefire para confirmar el resultado por motor. La imagen no muestra explícitamente la versión de H2." aria-label="Ampliar evidencia 08, pruebas H2">
+                <img src="./evidencias/ejercicio-b/08-pruebas-h2.png" alt="Terminal con el comando TransactionRepositoryH2Test, SQL generado por Hibernate y ocho pruebas aprobadas; una pestaña del editor muestra una captura del Ejercicio A." loading="lazy" decoding="async" width="2560" height="1552">
+                <span class="image-zoom" aria-hidden="true">Ampliar ↗</span>
+              </button>
+              <figcaption><span class="evidence-id">08 / B</span><strong>Repositorio con H2</strong><span>Ocho pruebas y SQL visibles; el XML confirma el resultado por motor.</span></figcaption>
+            </figure>
+            <figure class="evidence-item" data-exercise="b">
+              <button class="evidence-open" type="button" data-full="./evidencias/ejercicio-b/09-pruebas-postgresql.png" data-title="09 · Integración PostgreSQL con Failsafe" data-caption="La terminal identifica TransactionRepositoryPostgresIT, ocho pruebas aprobadas y BUILD SUCCESS de Failsafe. No muestra el inicio del contenedor ni el parche exacto del servidor." aria-label="Ampliar evidencia 09, pruebas PostgreSQL">
+                <img src="./evidencias/ejercicio-b/09-pruebas-postgresql.png" alt="Salida de TransactionRepositoryPostgresIT con ocho pruebas aprobadas y BUILD SUCCESS de Failsafe." loading="lazy" decoding="async" width="2560" height="1552">
+                <span class="image-zoom" aria-hidden="true">Ampliar ↗</span>
+              </button>
+              <figcaption><span class="evidence-id">09 / B</span><strong>PostgreSQL · Failsafe</strong><span>Ocho pruebas aprobadas; no identifica el parche del servidor.</span></figcaption>
+            </figure>
+            <figure class="evidence-item" data-exercise="b">
+              <button class="evidence-open" type="button" data-full="./evidencias/ejercicio-b/10-configuracion-testcontainers.png" data-title="10 · Configuración de Testcontainers" data-caption="El editor muestra @DataJpaTest, @Testcontainers, @Container, PostgreSQLContainer con postgres:16-alpine, y @DynamicPropertySource para la conexión del contenedor." aria-label="Ampliar evidencia 10, configuración de Testcontainers">
+                <img src="./evidencias/ejercicio-b/10-configuracion-testcontainers.png" alt="Código de TransactionRepositoryPostgresIT con anotaciones Testcontainers y PostgreSQLContainer configurado con postgres:16-alpine." loading="lazy" decoding="async" width="2560" height="1552">
+                <span class="image-zoom" aria-hidden="true">Ampliar ↗</span>
+              </button>
+              <figcaption><span class="evidence-id">10 / B</span><strong>Configuración del contenedor</strong><span>PostgreSQL 16 Alpine y conexión dinámica con Spring.</span></figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="gallery-group" data-gallery-group="c">
+          <div class="gallery-group-title"><span class="group-letter">C</span><div><h3>Contrato Pact y cliente HTTP</h3><p>Interacciones de aprobación y rechazo, simulación WireMock y validación integral.</p></div></div>
+          <div class="gallery-grid">
+            <figure class="evidence-item" data-exercise="c">
+              <button class="evidence-open" type="button" data-full="./evidencias/ejercicio-c/11-pact-consumer.png" data-title="11 · Pact Consumer" data-caption="La prueba PaymentGatewayClientPactTest ejecuta una interacción de consumidor, termina con una aprobada y BUILD SUCCESS, y el log muestra que Pact escribe el contrato. La prueba contiene dos interacciones pactadas." aria-label="Ampliar evidencia 11, prueba Pact Consumer">
+                <img src="./evidencias/ejercicio-c/11-pact-consumer.png" alt="Ejecución de PaymentGatewayClientPactTest con una prueba aprobada y escritura del contrato Pact." loading="lazy" decoding="async" width="2560" height="1552">
+                <span class="image-zoom" aria-hidden="true">Ampliar ↗</span>
+              </button>
+              <figcaption><span class="evidence-id">11 / C</span><strong>Pact Consumer</strong><span>Una prueba aprobada y contrato generado.</span></figcaption>
+            </figure>
+            <figure class="evidence-item" data-exercise="c">
+              <button class="evidence-open" type="button" data-full="./evidencias/ejercicio-c/12-contrato-pact-aprobado.png" data-title="12 · Interacción Pact aprobada" data-caption="El contrato muestra TX-001, POST /payments/authorize y la respuesta HTTP 200 con AUTH-001 y APPROVED." aria-label="Ampliar evidencia 12, contrato de aprobación">
+                <img src="./evidencias/ejercicio-c/12-contrato-pact-aprobado.png" alt="Contrato Pact V3 con solicitud TX-001 y respuesta HTTP 200, autorización AUTH-001 aprobada." loading="lazy" decoding="async" width="2560" height="1552">
+                <span class="image-zoom" aria-hidden="true">Ampliar ↗</span>
+              </button>
+              <figcaption><span class="evidence-id">12 / C</span><strong>Interacción aprobada</strong><span>HTTP 200 · AUTH-001 · APPROVED.</span></figcaption>
+            </figure>
+            <figure class="evidence-item" data-exercise="c">
+              <button class="evidence-open" type="button" data-full="./evidencias/ejercicio-c/13-contrato-pact-rechazado.png" data-title="13 · Interacción Pact rechazada" data-caption="El contrato muestra la respuesta HTTP 422 con PAYMENT_DECLINED y el mensaje Pago rechazado. No evidencia una verificación del proveedor." aria-label="Ampliar evidencia 13, contrato de rechazo">
+                <img src="./evidencias/ejercicio-c/13-contrato-pact-rechazado.png" alt="Contrato Pact V3 con respuesta HTTP 422, código PAYMENT_DECLINED y mensaje Pago rechazado." loading="lazy" decoding="async" width="2560" height="1552">
+                <span class="image-zoom" aria-hidden="true">Ampliar ↗</span>
+              </button>
+              <figcaption><span class="evidence-id">13 / C</span><strong>Interacción rechazada</strong><span>HTTP 422 · PAYMENT_DECLINED · mensaje conservado.</span></figcaption>
+            </figure>
+            <figure class="evidence-item" data-exercise="c">
+              <button class="evidence-open" type="button" data-full="./evidencias/ejercicio-c/14-pruebas-wiremock.png" data-title="14 · Escenarios WireMock" data-caption="PaymentGatewayClientWireMockTest registra dos pruebas aprobadas y BUILD SUCCESS para los escenarios de autorización y rechazo." aria-label="Ampliar evidencia 14, pruebas WireMock">
+                <img src="./evidencias/ejercicio-c/14-pruebas-wiremock.png" alt="Salida de PaymentGatewayClientWireMockTest con dos pruebas aprobadas y BUILD SUCCESS." loading="lazy" decoding="async" width="2560" height="1552">
+                <span class="image-zoom" aria-hidden="true">Ampliar ↗</span>
+              </button>
+              <figcaption><span class="evidence-id">14 / C</span><strong>Simulación HTTP</strong><span>Dos escenarios WireMock aprobados.</span></figcaption>
+            </figure>
+            <figure class="evidence-item" data-exercise="c">
+              <button class="evidence-open" type="button" data-full="./evidencias/ejercicio-c/15-validacion-integral.png" data-title="15 · Validación integral" data-caption="La captura muestra mvn clean verify, ocho pruebas PostgreSQL/Failsafe aprobadas y BUILD SUCCESS. El resumen completo de 36 pruebas se verifica en los XML Surefire y Failsafe, no en esta imagen." aria-label="Ampliar evidencia 15, validación integral">
+                <img src="./evidencias/ejercicio-c/15-validacion-integral.png" alt="Ejecución de mvn clean verify que termina con ocho pruebas Failsafe aprobadas y BUILD SUCCESS." loading="lazy" decoding="async" width="2560" height="1552">
+                <span class="image-zoom" aria-hidden="true">Ampliar ↗</span>
+              </button>
+              <figcaption><span class="evidence-id">15 / C</span><strong>Validación integral</strong><span>Failsafe 8/8; el total de 36 se sustenta en los XML.</span></figcaption>
+            </figure>
+          </div>
+        </div>
+        </div>
+        <p class="gallery-empty" id="gallery-empty" role="status" hidden>No hay evidencias que coincidan con la búsqueda. <button type="button" data-reset-gallery>Mostrar todas</button></p>
+        <div class="gallery-footer-links">
+          <a class="text-link" href="https://github.com/Juliomm8/PaymentTest-Lab/blob/feature/github-pages-showcase/evidencias/ejercicio-a/README.md" target="_blank" rel="noreferrer">Índice de evidencias A <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="https://github.com/Juliomm8/PaymentTest-Lab/blob/feature/github-pages-showcase/evidencias/ejercicio-b/README.md" target="_blank" rel="noreferrer">Índice de evidencias B <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="https://github.com/Juliomm8/PaymentTest-Lab/blob/feature/github-pages-showcase/evidencias/ejercicio-c/README.md" target="_blank" rel="noreferrer">Índice de evidencias C <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="pit-section section-pad" id="pit" aria-labelledby="pit-title">
+      <div class="container pit-layout">
+        <div class="pit-copy">
+          <p class="eyebrow">04 / MUTATION TESTING</p>
+          <h2 id="pit-title">¿Las pruebas detectan un cambio incorrecto?</h2>
+          <p>Mutation testing introduce cambios pequeños y deliberados en el bytecode. Si una prueba falla al encontrar uno, PIT lo marca como <strong>eliminado (KILLED)</strong>. Un mutante superviviente señalaría un cambio que las pruebas no detectaron.</p>
+          <p>En las dos clases de comisiones analizadas se generaron 11 mutantes y se eliminaron los 11: no hubo supervivientes ni mutantes sin cobertura. PIT cubrió 20 de 20 líneas de esas clases.</p>
+          <div class="pit-actions">
+            <a class="button button-light" href="./evidencias/ejercicio-a/informe-pit/index.html">Abrir informe PIT <span aria-hidden="true">↗</span></a>
+            <a class="button button-outline-light" href="./evidencias/ejercicio-a/informe-pit/mutations.xml">Ver mutations.xml <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="scope-note">El 100 % corresponde solo a CommissionService y TieredCommissionRateProvider. No es cobertura de mutación global.</p>
+        </div>
+        <div class="pit-visual" aria-label="Resumen PIT: 11 mutantes eliminados de 11 y 20 de 20 líneas cubiertas">
+          <div class="pit-ring"><span><strong>100%</strong><small>mutation score</small></span></div>
+          <div class="pit-bars">
+            <div><span>Mutantes eliminados</span><strong>11 / 11</strong><div class="progress-track"><i style="width:100%"></i></div></div>
+            <div><span>Líneas en alcance PIT</span><strong>20 / 20</strong><div class="progress-track progress-alt"><i style="width:100%"></i></div></div>
+          </div>
+          <span class="pit-class-label">ALCANCE · COMISIONES</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="workflow-section section-pad" id="ci" aria-labelledby="ci-title">
+      <div class="container">
+        <div class="section-heading heading-inline">
+          <div><p class="eyebrow eyebrow-dark">05 / CALIDAD CONTINUA</p><h2 id="ci-title">El mismo control, en cada cambio.</h2></div>
+          <p>El workflow existente ejecuta Maven y PIT para PRs hacia main, pushes a main y solicitudes manuales.</p>
+        </div>
+        <ol class="pipeline" aria-label="Etapas del workflow de integración continua">
+          <li><span class="pipeline-step">01</span><strong>Push o PR</strong><small>main / pull request</small></li>
+          <li><span class="pipeline-step">02</span><strong>Build Maven</strong><small>JDK 17 · caché</small></li>
+          <li><span class="pipeline-step">03</span><strong>Pruebas</strong><small>Surefire + Failsafe</small></li>
+          <li><span class="pipeline-step">04</span><strong>Testcontainers</strong><small>PostgreSQL en Docker</small></li>
+          <li><span class="pipeline-step">05</span><strong>PIT</strong><small>Mutation coverage</small></li>
+          <li><span class="pipeline-step">06</span><strong>Artefactos</strong><small>XML · HTML · contrato</small></li>
+        </ol>
+        <div class="workflow-note">
+          <p><strong>Estado remoto comprobable:</strong> consulta el badge y el historial de ejecuciones para ver el resultado vigente. La última validación local completa registrada en este sitio es BUILD SUCCESS; CI remoto se identifica por separado.</p>
+          <a class="text-link" href="https://github.com/Juliomm8/PaymentTest-Lab/actions" target="_blank" rel="noreferrer">Abrir GitHub Actions <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="incidents-section section-pad" id="incidencias" aria-labelledby="incidents-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow eyebrow-dark">06 / APRENDIZAJES DEL PROCESO</p>
+          <h2 id="incidents-title">Problemas reales, con su diagnóstico.</h2>
+          <p class="section-intro">El registro completo conserva causas, resoluciones y límites de la evidencia.</p>
+        </div>
+        <div class="incident-grid">
+          <article class="incident-card">
+            <span class="incident-tag">ENTORNO JAVA</span><h3>Bytecode Java 21 en ejecución Java 17</h3>
+            <dl class="diagnostic-flow">
+              <div><dt>Problema</dt><dd>Surefire no descubría la prueba Pact.</dd></div>
+              <div><dt>Causa</dt><dd>La clase compilada era versión 65; Java 17 admite hasta 61.</dd></div>
+              <div><dt>Solución</dt><dd>Confirmar JDK 17, limpiar <code>target/</code> y recompilar con release 17.</dd></div>
+              <div><dt>Resultado</dt><dd>Pact pasó; el bytecode recompilado quedó en versión 61.</dd></div>
+            </dl>
+          </article>
+          <article class="incident-card">
+            <span class="incident-tag">POWERSHELL</span><h3>Propiedad Failsafe mal interpretada</h3>
+            <dl class="diagnostic-flow">
+              <div><dt>Problema</dt><dd>El filtro <code>-Dit.test</code> no seleccionó la clase esperada.</dd></div>
+              <div><dt>Causa</dt><dd>PowerShell separó la propiedad si se invocaba sin comillas.</dd></div>
+              <div><dt>Solución</dt><dd>Pasar el argumento completo entre comillas y revisar la salida.</dd></div>
+              <div><dt>Resultado</dt><dd>Failsafe registró las ocho pruebas de PostgreSQL aprobadas.</dd></div>
+            </dl>
+          </article>
+          <article class="incident-card">
+            <span class="incident-tag">EVIDENCIA PACT</span><h3>Capturas ajenas o repetidas</h3>
+            <dl class="diagnostic-flow">
+              <div><dt>Problema</dt><dd>Las primeras capturas 11 y 15 no representaban sus escenarios.</dd></div>
+              <div><dt>Causa</dt><dd>La selección inicial conservó una terminal de B y una imagen duplicada.</dd></div>
+              <div><dt>Solución</dt><dd>Volver a capturar y contrastar comando, clase y resultado.</dd></div>
+              <div><dt>Resultado</dt><dd>La 11 muestra Pact; la 15 muestra <code>mvn clean verify</code> y Failsafe 8/8.</dd></div>
+            </dl>
+          </article>
+          <article class="incident-card incident-caveat">
+            <span class="incident-tag">LÍMITE DE EVIDENCIA</span><h3>Contexto mixto en la captura 08</h3>
+            <dl class="diagnostic-flow">
+              <div><dt>Problema</dt><dd>La pestaña abierta del editor conserva la captura 05 de A.</dd></div>
+              <div><dt>Causa</dt><dd>La imagen reúne una terminal H2 y un editor que no corresponde al ejercicio.</dd></div>
+              <div><dt>Solución</dt><dd>Contrastar el resultado con Surefire; usar Failsafe para PostgreSQL y la 10 para configuración.</dd></div>
+              <div><dt>Resultado</dt><dd>El comando y el resumen sí nombran <code>TransactionRepositoryH2Test</code>; la imagen no identifica la versión de H2.</dd></div>
+            </dl>
+          </article>
+          <article class="incident-card incident-wide">
+            <span class="incident-tag">ADVERTENCIAS NO BLOQUEANTES</span><h3>Metadatos Maven, classpath e integración PIT</h3>
+            <dl class="diagnostic-flow diagnostic-inline">
+              <div><dt>Problema</dt><dd>Avisos PKIX, clases <code>org.json</code> duplicadas y mensaje opcional Arcmutate-Spring.</dd></div>
+              <div><dt>Causa</dt><dd>Se registraron, pero no se aisló una causa adicional para las dos últimas advertencias.</dd></div>
+              <div><dt>Solución</dt><dd>Conservar el registro y no cambiar dependencias para ocultar avisos no bloqueantes.</dd></div>
+              <div><dt>Resultado</dt><dd>Las validaciones documentadas terminaron correctamente; los avisos siguen visibles.</dd></div>
+            </dl>
+          </article>
+        </div>
+        <a class="text-link incident-link" href="https://github.com/Juliomm8/PaymentTest-Lab/blob/feature/github-pages-showcase/docs/04-INCIDENCIAS-Y-RESOLUCIONES.md" target="_blank" rel="noreferrer">Leer el registro técnico completo <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="resources-section section-pad" id="documentacion" aria-labelledby="resources-title">
+      <div class="container">
+        <div class="section-heading heading-inline">
+          <div><p class="eyebrow eyebrow-dark">07 / DOCUMENTACIÓN Y ARTEFACTOS</p><h2 id="resources-title">Todo lo necesario para revisar.</h2></div>
+          <p>Los documentos Markdown se abren en GitHub para conservar su formato y sus enlaces de repositorio.</p>
+        </div>
+        <div class="resource-grid">
+          <a class="resource-link" href="https://github.com/Juliomm8/PaymentTest-Lab/blob/feature/github-pages-showcase/README.md" target="_blank" rel="noreferrer"><span>01</span><strong>README del repositorio</strong><small>Resumen del laboratorio y guía para reproducirlo</small><b aria-hidden="true">↗</b></a>
+          <a class="resource-link" href="https://github.com/Juliomm8/PaymentTest-Lab/blob/feature/github-pages-showcase/docs/01-DISENO-TECNICO.md" target="_blank" rel="noreferrer"><span>02</span><strong>Diseño técnico</strong><small>Arquitectura y responsabilidades</small><b aria-hidden="true">↗</b></a>
+          <a class="resource-link" href="https://github.com/Juliomm8/PaymentTest-Lab/blob/feature/github-pages-showcase/docs/02-PLAN-DE-PRUEBAS.md" target="_blank" rel="noreferrer"><span>03</span><strong>Plan de pruebas</strong><small>Escenarios y resultados</small><b aria-hidden="true">↗</b></a>
+          <a class="resource-link" href="https://github.com/Juliomm8/PaymentTest-Lab/blob/feature/github-pages-showcase/docs/03-EVIDENCIAS-Y-ENTREGA.md" target="_blank" rel="noreferrer"><span>04</span><strong>Evidencias y entrega</strong><small>Índices y trazabilidad</small><b aria-hidden="true">↗</b></a>
+          <a class="resource-link" href="https://github.com/Juliomm8/PaymentTest-Lab/blob/feature/github-pages-showcase/docs/04-INCIDENCIAS-Y-RESOLUCIONES.md" target="_blank" rel="noreferrer"><span>05</span><strong>Incidencias</strong><small>Diagnóstico y resoluciones</small><b aria-hidden="true">↗</b></a>
+          <a class="resource-link" href="./evidencias/ejercicio-a/informe-pit/index.html"><span>06</span><strong>Informe PIT</strong><small>Resumen y desglose real por clase</small><b aria-hidden="true">↗</b></a>
+          <a class="resource-link" href="./evidencias/ejercicio-c/contratos/PaymentTestLab-PaymentGatewayProvider.json"><span>07</span><strong>Contrato Pact JSON</strong><small>Consumer · Provider · V3 · dos interacciones</small><b aria-hidden="true">↗</b></a>
+          <a class="resource-link" href="https://github.com/Juliomm8/PaymentTest-Lab/actions" target="_blank" rel="noreferrer"><span>08</span><strong>GitHub Actions</strong><small>Historial remoto de compilación, pruebas y PIT</small><b aria-hidden="true">↗</b></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="repro-section section-pad" id="reproducir" aria-labelledby="repro-title">
+      <div class="container repro-layout">
+        <div>
+          <p class="eyebrow">08 / REPRODUCIBILIDAD</p>
+          <h2 id="repro-title">Repite la validación en tu entorno.</h2>
+          <p>Requisitos: JDK 17, Maven y Docker activo para el escenario PostgreSQL con Testcontainers. No se requieren credenciales de pasarela ni servicios de pago externos.</p>
+          <a class="text-link text-link-light" href="https://github.com/Juliomm8/PaymentTest-Lab/blob/main/.github/workflows/ci.yml" target="_blank" rel="noreferrer">Ver configuración del CI <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="command-panel">
+          <div class="command-heading"><span>POWERSHELL · RAÍZ DEL REPOSITORIO</span><button class="copy-command" type="button" data-copy="mvn clean verify pitest:mutationCoverage" aria-label="Copiar comando integral">Copiar</button></div>
+          <pre><code>java -version
+javac -version
+mvn --version
+docker info
+
+mvn clean verify pitest:mutationCoverage</code></pre>
+          <p><code>verify</code> ejecuta Failsafe y la integración PostgreSQL; Surefire ejecuta las pruebas unitarias, de slice y de consumidor. PIT añade mutation testing a las dos clases de comisiones configuradas.</p>
+          <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="transparency-section section-pad" id="transparencia" aria-labelledby="transparency-title">
+      <div class="container transparency-layout">
+        <div><p class="eyebrow eyebrow-dark">09 / TRANSPARENCIA</p><h2 id="transparency-title">Uso de herramientas de IA</h2></div>
+        <div>
+          <p>ChatGPT y Codex en VS Code apoyaron el análisis de la rúbrica, la planificación, la revisión técnica, el diagnóstico y la documentación. El estudiante revisó las propuestas, ejecutó las pruebas y tomó las decisiones finales sobre arquitectura, evidencias y límites del proveedor.</p>
+          <p>La IA no sustituyó la comprobación de los resultados ni la aceptación de las decisiones técnicas. La declaración completa se conserva en el README y en la documentación de entrega.</p>
+          <a class="text-link" href="https://github.com/Juliomm8/PaymentTest-Lab/blob/feature/github-pages-showcase/docs/03-EVIDENCIAS-Y-ENTREGA.md" target="_blank" rel="noreferrer">Consultar declaración completa <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <a class="brand brand-footer" href="#inicio"><span class="brand-mark" aria-hidden="true">PT</span><span class="brand-name">PaymentTest <span>Lab</span><small>TEST WITH INTENT</small></span></a>
+      <p>Diseño y Arquitectura de Software<br>Laboratorio académico de estrategia de pruebas</p>
+      <div class="footer-links">
+        <a href="https://github.com/Juliomm8/PaymentTest-Lab" target="_blank" rel="noreferrer">Repositorio ↗</a>
+        <a href="https://github.com/Juliomm8/PaymentTest-Lab/actions" target="_blank" rel="noreferrer">GitHub Actions ↗</a>
+        <a href="#documentacion">Documentación ↑</a>
+      </div>
+    </div>
+    <div class="container footer-bottom"><span>Java 17 · Spring Boot · JUnit 5 · Testcontainers · Pact</span><span>Sin pasarela real · Sin verificación de proveedor Pact</span></div>
+  </footer>
+
+  <a class="back-to-top" href="#inicio" aria-label="Volver al inicio" hidden><span aria-hidden="true">↑</span><span>Inicio</span></a>
+
+  <dialog class="image-viewer" id="image-viewer" aria-labelledby="viewer-title" aria-describedby="viewer-caption">
+    <div class="viewer-shell">
+      <div class="viewer-header">
+        <p id="viewer-title">Evidencia</p>
+        <button class="viewer-close" type="button" aria-label="Cerrar visor">Cerrar <span aria-hidden="true">×</span></button>
+      </div>
+      <figure class="viewer-figure">
+        <img id="viewer-image" alt="">
+        <figcaption id="viewer-caption"></figcaption>
+      </figure>
+      <div class="viewer-controls">
+        <button class="viewer-nav" type="button" data-viewer-prev aria-label="Evidencia anterior">← Anterior</button>
+        <span id="viewer-count" aria-live="polite"></span>
+        <a id="viewer-original" href="./evidencias/ejercicio-a/01-pruebas-junit.png" target="_blank" rel="noreferrer">Abrir archivo original ↗</a>
+        <button class="viewer-nav" type="button" data-viewer-next aria-label="Evidencia siguiente">Siguiente →</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
