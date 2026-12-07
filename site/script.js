@@ -71,7 +71,6 @@
     }
     if (galleryEmpty) galleryEmpty.hidden = visibleCount !== 0;
     if (searchClear) searchClear.hidden = query.length === 0;
-    scheduleScrollMetrics();
   }
 
   function updateViewer(button) {
