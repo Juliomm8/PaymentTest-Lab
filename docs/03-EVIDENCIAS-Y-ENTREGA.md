@@ -42,7 +42,7 @@ Una ejecución anterior documentada de `mvn clean verify pitest:mutationCoverage
 
 ## Sitio de presentación en GitHub Pages
 
-El portfolio estático de evaluación se mantiene en <code>site/</code> y agrupa los resultados, ejercicios, 15 capturas, informe PIT, contrato Pact, documentación y registro de incidencias. El workflow independiente <code>.github/workflows/pages.yml</code> empaqueta esos archivos y despliega <code>feature/github-pages-showcase</code> para revisión y <code>main</code> después de su integración. URL prevista: [https://juliomm8.github.io/PaymentTest-Lab/](https://juliomm8.github.io/PaymentTest-Lab/). El sitio no introduce interfaz ni dependencias en la aplicación Spring.
+El portfolio estático de evaluación se mantiene en <code>site/</code> y agrupa los resultados, ejercicios, 15 capturas, informe PIT, contrato Pact, documentación y registro de incidencias. El workflow independiente <code>.github/workflows/pages.yml</code> empaqueta esos archivos y despliega <code>feature/github-pages-showcase</code> para revisión y <code>main</code> después de su integración. El despliegue de esta rama está disponible en [el sitio publicado](https://juliomm8.github.io/PaymentTest-Lab/). El sitio no introduce interfaz ni dependencias en la aplicación Spring.
 ## Entregable y declaración de IA
 
 El entregable final reúne código fuente, instrucciones reproducibles, evidencias reales, reportes y los artefactos que pida la rúbrica. La aplicación Spring no incorpora frontend; el sitio estático de presentación se mantiene aparte en <code>site/</code> y se publica con el workflow de GitHub Pages.
