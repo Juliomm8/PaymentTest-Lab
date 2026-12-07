@@ -1,6 +1,6 @@
 # Diseño técnico — PaymentTest Lab
 
-**Fase:** 4 de 6. **Estado:** Ejercicios A, B y C implementados y verificados mediante sus pruebas; no se dispone de un proveedor real para verificar el contrato Pact.
+**Estado de entrega:** Ejercicios A, B y C implementados y verificados mediante sus pruebas. No se dispone de un proveedor real para verificar el contrato Pact.
 
 ## 1. Alcance y arquitectura
 
@@ -128,3 +128,8 @@ No se construyen frontend, login, microservicios, pagos reales, despliegue cloud
 3. Pact y WireMock usan las dependencias y versiones ya declaradas en `pom.xml`; no se duplicaron ni actualizaron.
 4. El Ejercicio A tiene capturas y un informe PIT en `evidencias/ejercicio-a/`; B tiene tres capturas en `evidencias/ejercicio-b/`. Las evidencias B de PostgreSQL no acreditan el parche exacto del servidor. C incluye el contrato Pact generado y cinco capturas de sus pruebas y resultados; la captura 15 muestra la fase Failsafe final, mientras que los XML aportan el conteo global de Surefire y Failsafe. El contrato no se ha verificado contra un proveedor porque no existe uno en el proyecto.
 5. Las ejecuciones mostraron advertencias no bloqueantes de metadatos Maven/certificado, clases `org.json` duplicadas y aviso de integración opcional PIT/Arcmutate con Spring; los comandos de validación terminaron correctamente.
+
+
+## 8. Incidencias y trazabilidad
+
+Las incidencias detectadas durante la compilación, las ejecuciones de Maven y la revisión de evidencias se registran con su diagnóstico, solución y efecto en [docs/04-INCIDENCIAS-Y-RESOLUCIONES.md](04-INCIDENCIAS-Y-RESOLUCIONES.md). Se distinguen los errores corregidos de las advertencias no bloqueantes y de las limitaciones que se declaran por transparencia.

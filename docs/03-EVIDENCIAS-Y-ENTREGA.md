@@ -44,4 +44,12 @@ Una ejecución anterior documentada de `mvn clean verify pitest:mutationCoverage
 
 El entregable final requiere código fuente, instrucciones reproducibles, evidencias reales, reportes y los artefactos que pida la rúbrica. No se requieren Word ni frontend.
 
-Se utilizó ChatGPT para analizar la rúbrica, planificar y apoyar el diseño, la implementación, las pruebas y la documentación de los ejercicios A, B y C. Los resultados citados corresponden a ejecuciones y reportes observados. La verificación real del proveedor Pact queda fuera del alcance porque no existe un servicio proveedor en el proyecto.
+Se utilizaron ChatGPT y Codex en VS Code. ChatGPT apoyó el análisis de la consigna y la rúbrica, la planificación, la revisión técnica, el diagnóstico y la documentación. Codex apoyó la inspección y modificación del repositorio, la implementación, la ejecución de pruebas y las operaciones Git.
+
+El estudiante revisó las propuestas, ejecutó y comprobó las pruebas, validó las capturas y decidió mantener los ejercicios como módulos de un único proyecto Maven, reutilizar la misma batería de ocho casos para H2 y PostgreSQL, evitar pagos reales y declarar la ausencia de un proveedor Pact. También corrigió las capturas 11 y 15 después de detectar que la primera no mostraba Pact Consumer y que la segunda duplicaba la evidencia WireMock. Las decisiones finales y la aceptación de resultados se hicieron después de revisar las pruebas y evidencias.
+
+Los resultados citados corresponden a ejecuciones y reportes observados. La verificación real del proveedor Pact queda fuera del alcance porque no existe un servicio proveedor en el proyecto.
+
+## Incidencias encontradas y resueltas
+
+El historial de errores de entorno, comandos, advertencias y correcciones de evidencias se encuentra en [docs/04-INCIDENCIAS-Y-RESOLUCIONES.md](04-INCIDENCIAS-Y-RESOLUCIONES.md).

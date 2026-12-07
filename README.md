@@ -1,8 +1,8 @@
 # PaymentTest Lab — Estrategia de Pruebas (UDLA)
 
-> **Estado actual: fase 4 — Ejercicios A, B y C implementados y verificados.**
+> **Estado de entrega: completo — Ejercicios A, B y C implementados y verificados.**
 > Las pruebas de C verifican el consumidor con Pact y WireMock; no existe un proveedor real para verificar.
-> La base mantiene los tres ejercicios separados para desarrollarlos y verificarlos por etapas.
+> Los tres ejercicios se mantienen separados por responsabilidad dentro de un único proyecto Maven.
 
 ## Objetivo
 
@@ -157,7 +157,18 @@ Consulta [docs/01-DISENO-TECNICO.md](docs/01-DISENO-TECNICO.md), [docs/02-PLAN-D
 
 ## Declaración del uso de IA
 
-Se utilizó ChatGPT para analizar la consigna y rúbrica, preparar la estructura y apoyar el diseño, la implementación, las pruebas y la documentación de los ejercicios A, B y C. Los resultados indicados corresponden a ejecuciones observadas. No se realizó una verificación real del proveedor del contrato Pact porque no hay un servicio proveedor en el proyecto.
+Se utilizaron **ChatGPT** y **Codex en VS Code** como herramientas de apoyo:
+
+- **ChatGPT:** análisis de la consigna y la rúbrica, planificación, discusión de decisiones técnicas, revisión de código y pruebas, diagnóstico de errores y preparación de documentación.
+- **Codex:** inspección y modificación del repositorio, apoyo a la implementación de clases y pruebas, ejecución de comandos Maven y Git, y revisión de resultados y evidencias.
+
+**Criterio propio del estudiante:** las propuestas se revisaron antes de incorporarlas. Se decidió mantener los tres ejercicios como módulos de un único proyecto Maven, ejecutar la misma batería de ocho escenarios de persistencia en H2 y PostgreSQL, evitar llamadas a pasarelas de pago reales y declarar expresamente que no existe un proveedor Pact para verificar. El estudiante ejecutó y revisó las pruebas, comprobó las capturas y corrigió las evidencias 11 y 15 cuando la auditoría detectó que no correspondían con su descripción. La aceptación de resultados y las decisiones finales de alcance se hicieron tras revisar el comportamiento y las evidencias, no por aceptar automáticamente una respuesta de IA.
+
+Los resultados indicados corresponden a ejecuciones observadas. No se realizó una verificación real del proveedor del contrato Pact porque el proyecto no contiene un servicio proveedor.
+
+## Registro de incidencias y soluciones
+
+Las incidencias de entorno, comandos y evidencias encontradas durante el desarrollo están documentadas en [docs/04-INCIDENCIAS-Y-RESOLUCIONES.md](docs/04-INCIDENCIAS-Y-RESOLUCIONES.md).
 
 ## Fuentes oficiales de consulta
 
