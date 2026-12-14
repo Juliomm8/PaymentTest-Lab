@@ -23,7 +23,7 @@ jobs:
       pages: read
     steps:
       - name: Descargar el repositorio
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Configurar metadatos de Pages
         uses: actions/configure-pages@v6
